@@ -176,19 +176,13 @@ body.menu-open .nav__inner { color: var(--text-strong); background: transparent;
   will-change: transform, border-radius;
 }
 .hero__media { position: absolute; inset: 0; overflow: hidden; }
-.hero__glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.85; }
-.hero__glow--a { width: 70vw; height: 70vw; right: -20vw; top: -25vw; background: radial-gradient(circle, #ff8800 0%, rgba(255, 136, 0, 0) 65%); animation: drift 18s var(--ease-io) infinite alternate; }
-.hero__glow--b { width: 60vw; height: 60vw; left: -20vw; bottom: -30vw; background: radial-gradient(circle, #3b5bff 0%, rgba(59, 91, 255, 0) 65%); opacity: 0.55; animation: drift 22s var(--ease-io) infinite alternate-reverse; }
-.hero__grid {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
+.hero__slide {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.08);
+  transition: opacity 1.4s var(--ease-io), transform 7s linear;
 }
-.hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.55) 100%); }
+.hero__slide.is-active { opacity: 1; transform: scale(1); }
+.hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 35%, rgba(0, 0, 0, 0.82) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, transparent 65%); }
 .hero__content { position: relative; width: var(--wrap); margin-inline: auto; padding-bottom: clamp(40px, 7vh, 80px); }
 .hero__lede { margin-top: 24px; max-width: 46ch; font-size: clamp(1rem, 1.3vw, 1.2rem); color: rgba(255, 255, 255, 0.82); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
@@ -240,23 +234,26 @@ body.menu-open .nav__inner { color: var(--text-strong); background: transparent;
 @media (max-width: 600px) { .features { grid-template-columns: 1fr; } .feature--lead { grid-column: auto; } .feature { min-height: 0; } }
 
 /* ---------- Categories ---------- */
-.categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.categories { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(220px, 22vw, 340px); gap: 16px; }
+.tile--tall { grid-row: span 2; }
+.tile--wide { grid-column: span 2; }
 .category {
   position: relative; overflow: hidden; border-radius: var(--radius);
-  aspect-ratio: 4 / 3; padding: 24px; color: #fff;
+  padding: 24px; color: #fff; background: #111;
   display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
-  background:
-    radial-gradient(120% 90% at 85% 10%, hsl(var(--hue) 90% 55% / 0.9), transparent 60%),
-    linear-gradient(160deg, hsl(var(--hue) 30% 22%), #111 75%);
+  isolation: isolate;
 }
-.category::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.21); mix-blend-mode: multiply; transition: background var(--base) var(--ease-out); }
-.category > * { position: relative; z-index: 1; }
-.category__label { font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 700; letter-spacing: -0.04em; }
-.category__meta { font-size: 0.9rem; color: rgba(255, 255, 255, 0.78); }
-.category { transition: transform var(--base) var(--ease-out); }
-@media (hover: hover) { .category:hover { transform: scale(0.985); } .category:hover::after { background: rgba(0, 0, 0, 0); } }
-@media (max-width: 900px) { .categories { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .categories { grid-template-columns: 1fr; } .category { aspect-ratio: 16 / 9; } }
+.category img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 0.9s var(--ease-out); }
+.category::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.78) 100%), rgba(0, 0, 0, 0.12); transition: background var(--base) var(--ease-out); }
+.category__label { font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+.tile--tall .category__label { font-size: clamp(1.8rem, 3.2vw, 2.8rem); }
+.category__meta { font-size: 0.9rem; color: rgba(255, 255, 255, 0.82); }
+@media (hover: hover) { .category:hover img { transform: scale(1.05); } }
+@media (max-width: 900px) { .categories { grid-template-columns: 1fr 1fr; grid-auto-rows: 240px; } }
+@media (max-width: 560px) {
+  .categories { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+  .tile--tall { grid-row: span 1; } .tile--wide { grid-column: auto; }
+}
 
 /* ---------- Steps ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line-strong); }
@@ -330,11 +327,13 @@ body.menu-open .nav__inner { color: var(--text-strong); background: transparent;
 /* ---------- CTA ---------- */
 .cta__panel {
   border-radius: 18px; overflow: hidden; position: relative;
-  background: radial-gradient(90% 120% at 100% 0%, rgba(255, 136, 0, 0.55), transparent 55%), var(--black);
+  background: var(--black); isolation: isolate;
   color: rgba(255, 255, 255, 0.82);
   padding: clamp(28px, 5vw, 72px);
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: end;
 }
+.cta__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0.55; }
+.cta__panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 20, 20, 0.9) 0%, rgba(20, 20, 20, 0.7) 50%, rgba(20, 20, 20, 0.9) 100%); }
 .cta__copy p:last-child { margin-top: 20px; max-width: 40ch; }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }

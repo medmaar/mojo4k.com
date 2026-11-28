@@ -54,9 +54,10 @@
     <section class="hero" id="top">
       <div class="hero__frame" id="heroFrame">
         <div class="hero__media" aria-hidden="true">
-          <div class="hero__glow hero__glow--a"></div>
-          <div class="hero__glow hero__glow--b"></div>
-          <div class="hero__grid"></div>
+          <img class="hero__slide is-active" src="images/hockey-canada.jpg" srcset="images/hockey-canada-sm.jpg 900w, images/hockey-canada.jpg 1920w" sizes="100vw" alt="" style="object-position:center 30%" />
+          <img class="hero__slide" src="images/real-madrid-ucl.jpg" srcset="images/real-madrid-ucl-sm.jpg 900w, images/real-madrid-ucl.jpg 1920w" sizes="100vw" alt="" style="object-position:center 40%" loading="lazy" />
+          <img class="hero__slide" src="images/mclaren-f1.jpg" srcset="images/mclaren-f1-sm.jpg 900w, images/mclaren-f1.jpg 1920w" sizes="100vw" alt="" style="object-position:center 60%" loading="lazy" />
+          <img class="hero__slide" src="images/buffalo-bills.jpg" srcset="images/buffalo-bills-sm.jpg 900w, images/buffalo-bills.jpg 1920w" sizes="100vw" alt="" style="object-position:60% 25%" loading="lazy" />
         </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__content">
@@ -141,29 +142,55 @@
           <p class="meta">Channels and on-demand content from around the world, organised so you can find what you want in seconds.</p>
         </div>
         <div class="categories">
-          <a class="category reveal" href="#pricing" style="--hue: 24">
-            <span class="category__label">Live Sports</span>
-            <span class="category__meta">Football, fight nights, motorsport &amp; more</span>
+          <a class="category reveal tile--tall" href="#pricing">
+            <img src="images/hockey-canada-sm.jpg" srcset="images/hockey-canada-sm.jpg 900w, images/hockey-canada.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 30%" />
+            <span class="category__label">Hockey</span>
+            <span class="category__meta">International &amp; Olympic ice hockey</span>
           </a>
-          <a class="category reveal" href="#pricing" style="--hue: 210">
+          <a class="category reveal " href="#pricing">
+            <img src="images/real-madrid-ucl-sm.jpg" srcset="images/real-madrid-ucl-sm.jpg 900w, images/real-madrid-ucl.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 40%" />
+            <span class="category__label">Soccer</span>
+            <span class="category__meta">Champions League &amp; top European leagues</span>
+          </a>
+          <a class="category reveal " href="#pricing">
+            <img src="images/ufc-ringside-sm.jpg" srcset="images/ufc-ringside-sm.jpg 900w, images/ufc-ringside.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:80% center" />
+            <span class="category__label">MMA &amp; Boxing</span>
+            <span class="category__meta">Every fight night, ringside</span>
+          </a>
+          <a class="category reveal tile--wide" href="#pricing">
+            <img src="images/mclaren-f1-sm.jpg" srcset="images/mclaren-f1-sm.jpg 900w, images/mclaren-f1.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 60%" />
+            <span class="category__label">Formula 1</span>
+            <span class="category__meta">Every race, qualifying &amp; practice</span>
+          </a>
+          <a class="category reveal " href="#pricing">
+            <img src="images/buffalo-bills-sm.jpg" srcset="images/buffalo-bills-sm.jpg 900w, images/buffalo-bills.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:60% 25%" />
+            <span class="category__label">American Football</span>
+            <span class="category__meta">Every game, every Sunday</span>
+          </a>
+          <a class="category reveal " href="#pricing">
+            <img src="images/brooklyn-nets-sm.jpg" srcset="images/brooklyn-nets-sm.jpg 900w, images/brooklyn-nets.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center" />
+            <span class="category__label">Basketball</span>
+            <span class="category__meta">Regular season to the finals</span>
+          </a>
+          <a class="category reveal " href="#pricing">
+            <img src="images/nhl-composite-sm.jpg" srcset="images/nhl-composite-sm.jpg 900w, images/nhl-composite.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 30%" />
+            <span class="category__label">NHL</span>
+            <span class="category__meta">Every team, every night</span>
+          </a>
+          <a class="category reveal " href="#pricing">
+            <img src="images/scarface-sm.jpg" srcset="images/scarface-sm.jpg 900w, images/scarface.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 30%" />
             <span class="category__label">Movies</span>
             <span class="category__meta">New releases &amp; timeless classics</span>
           </a>
-          <a class="category reveal" href="#pricing" style="--hue: 280">
-            <span class="category__label">Series</span>
+          <a class="category reveal " href="#pricing">
+            <img src="images/yellowstone-sm.jpg" srcset="images/yellowstone-sm.jpg 900w, images/yellowstone.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 35%" />
+            <span class="category__label">TV Series</span>
             <span class="category__meta">Full seasons, binge-ready</span>
           </a>
-          <a class="category reveal" href="#pricing" style="--hue: 160">
-            <span class="category__label">Kids</span>
-            <span class="category__meta">Cartoons &amp; family favourites</span>
-          </a>
-          <a class="category reveal" href="#pricing" style="--hue: 0">
-            <span class="category__label">News</span>
-            <span class="category__meta">24-hour global coverage</span>
-          </a>
-          <a class="category reveal" href="#pricing" style="--hue: 48">
-            <span class="category__label">International</span>
-            <span class="category__meta">Channels from 90+ countries</span>
+          <a class="category reveal " href="#pricing">
+            <img src="images/family-feud-sm.jpg" srcset="images/family-feud-sm.jpg 900w, images/family-feud.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 30%" />
+            <span class="category__label">Game Shows</span>
+            <span class="category__meta">Entertainment for the whole family</span>
           </a>
         </div>
       </div>
@@ -364,6 +391,7 @@
     <section class="section cta" id="contact">
       <div class="wrap">
         <div class="cta__panel">
+          <img class="cta__bg" src="images/nhl-composite.jpg" alt="" loading="lazy" />
           <div class="cta__copy">
             <p class="eyebrow eyebrow--light">Get started</p>
             <h2 class="headline headline--light">Ready to upgrade your TV?</h2>

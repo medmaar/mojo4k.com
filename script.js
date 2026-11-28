@@ -18,6 +18,18 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Hero slideshow
+  const slides = [...document.querySelectorAll('.hero__slide')];
+  if (slides.length > 1 && !reduce) {
+    let cur = 0;
+    setInterval(() => {
+      slides[cur].classList.remove('is-active');
+      cur = (cur + 1) % slides.length;
+      slides[cur].loading = 'eager';
+      slides[cur].classList.add('is-active');
+    }, 6000);
+  }
+
   // Mobile menu
   const burger = document.getElementById('burger');
   const overlay = document.getElementById('overlay');
