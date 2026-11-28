@@ -70,10 +70,10 @@
           </div>
         </div>
         <ul class="hero__stats" aria-label="Highlights">
-          <li><strong data-count="25000" data-suffix="+">25,000+</strong><span>Live channels</span></li>
-          <li><strong data-count="120000" data-suffix="+">120,000+</strong><span>Movies &amp; series</span></li>
+          <li><strong data-count="50000" data-suffix="+">50,000+</strong><span>Live channels</span></li>
+          <li><strong data-count="300000" data-suffix="+">300,000+</strong><span>Movies &amp; series</span></li>
           <li><strong data-count="99.9" data-suffix="%" data-decimals="1">99.9%</strong><span>Server uptime</span></li>
-          <li><strong>24/7</strong><span>Human support</span></li>
+          <li><strong>24/7</strong><span>WhatsApp support</span></li>
         </ul>
       </div>
     </section>
@@ -263,66 +263,116 @@
     </section>
 
     <!-- PRICING -->
-    <section class="section band" id="pricing">
+    <section class="section pricing" id="pricing">
       <div class="wrap">
         <div class="section__head section__head--center">
-          <p class="eyebrow">Pricing</p>
-          <h2 class="headline">Simple plans. No surprises.</h2>
-          <div class="toggle" role="group" aria-label="Number of screens">
-            <button class="toggle__btn is-active" data-screens="1" aria-pressed="true">1 screen</button>
-            <button class="toggle__btn" data-screens="2" aria-pressed="false">2 screens</button>
-            <button class="toggle__btn" data-screens="3" aria-pressed="false">3 screens</button>
+          <p class="eyebrow eyebrow--light">Pricing</p>
+          <h2 class="headline headline--light">Pick your screens. Pick your plan.</h2>
+          <p class="pricing__lede">Every plan includes all channels, sports and VOD. The more you commit, the more you save.</p>
+          <div class="devtabs" role="tablist" aria-label="Number of devices">
+            <span class="devtabs__pill" aria-hidden="true"></span>
+            <button class="devtabs__btn is-active" role="tab" aria-selected="true" data-devices="1"><b>1</b> Device</button>
+            <button class="devtabs__btn" role="tab" aria-selected="false" data-devices="2"><b>2</b> Devices</button>
+            <button class="devtabs__btn" role="tab" aria-selected="false" data-devices="3"><b>3</b> Devices</button>
+            <button class="devtabs__btn" role="tab" aria-selected="false" data-devices="4"><b>4</b> Devices</button>
+            <button class="devtabs__btn" role="tab" aria-selected="false" data-devices="5"><b>5</b> Devices</button>
           </div>
         </div>
-        <div class="plans">
-          <article class="card plan reveal" data-base="14.99">
-            <h3 class="title-lg">1 Month</h3>
-            <p class="plan__price"><span class="plan__amount">$14.99</span><span class="plan__per">/ month</span></p>
+        <div class="plans" id="plans">
+          <article class="plan  reveal" data-plan="1m" data-months="1">
+            
+            <h3 class="plan__name">1 Month</h3>
+            <p class="plan__price"><span class="plan__cur">$</span><span class="plan__amount">9</span><span class="plan__per">/ month</span></p>
+            <p class="plan__sub"><span class="plan__monthly">$9.00/mo</span><span class="plan__save" hidden>Save 0%</span></p>
+            <p class="plan__devices"><span class="js-devices">1 Device</span> · Instant activation</p>
+            <a class="plan__cta" href="#contact" data-plan-name="1 Month">Get 1 Month</a>
             <ul class="plan__list">
-              <li>25,000+ live channels</li>
-              <li>120,000+ movies &amp; series</li>
-              <li>4K / FHD / HD quality</li>
-              <li>7-day TV guide</li>
-              <li>24/7 support</li>
+                <li>4K &amp; Full HD Quality</li>
+                <li>PPV, UFC, Boxing, F1 &amp; Super Bowl</li>
+                <li>NBA, NHL, NFL Packages</li>
+                <li>50,000+ Live Channels + Netflix</li>
+                <li>300,000+ Movies &amp; Series (VOD)</li>
+                <li>Updated Series &amp; Movies (2026)</li>
+                <li>Full EPG Guide &amp; Catch-Up TV</li>
+                <li>Works on All Devices</li>
+                <li>Instant Activation</li>
+                <li>24/7 WhatsApp Support</li>
+                <li>No Freezing &amp; No Buffering</li>
+                <li>100% Secure &amp; Private</li>
             </ul>
-            <a class="button-link button-link--secondary plan__cta" href="#contact">Choose plan</a>
           </article>
-          <article class="card plan reveal" data-base="39.99">
-            <h3 class="title-lg">3 Months</h3>
-            <p class="plan__price"><span class="plan__amount">$39.99</span><span class="plan__per">/ 3 months</span></p>
+          <article class="plan  reveal" data-plan="3m" data-months="3">
+            
+            <h3 class="plan__name">3 Months</h3>
+            <p class="plan__price"><span class="plan__cur">$</span><span class="plan__amount">29</span><span class="plan__per">/ 3 months</span></p>
+            <p class="plan__sub"><span class="plan__monthly">$9.67/mo</span><span class="plan__save" hidden>Save -7%</span></p>
+            <p class="plan__devices"><span class="js-devices">1 Device</span> · Instant activation</p>
+            <a class="plan__cta" href="#contact" data-plan-name="3 Months">Get 3 Months</a>
             <ul class="plan__list">
-              <li>Everything in 1 Month</li>
-              <li>Catch-up TV</li>
-              <li>Anti-freeze servers</li>
-              <li>Save 11%</li>
+                <li>4K &amp; Full HD Quality</li>
+                <li>PPV, UFC, Boxing, F1 &amp; Super Bowl</li>
+                <li>NBA, NHL, NFL Packages</li>
+                <li>50,000+ Live Channels + Netflix</li>
+                <li>300,000+ Movies &amp; Series (VOD)</li>
+                <li>Updated Series &amp; Movies (2026)</li>
+                <li>Full EPG Guide &amp; Catch-Up TV</li>
+                <li>Works on All Devices</li>
+                <li>Instant Activation</li>
+                <li>24/7 WhatsApp Support</li>
+                <li>No Freezing &amp; No Buffering</li>
+                <li>100% Secure &amp; Private</li>
             </ul>
-            <a class="button-link button-link--secondary plan__cta" href="#contact">Choose plan</a>
           </article>
-          <article class="card plan plan--featured reveal" data-base="59.99">
-            <span class="plan__badge">Most popular</span>
-            <h3 class="title-lg">6 Months</h3>
-            <p class="plan__price"><span class="plan__amount">$59.99</span><span class="plan__per">/ 6 months</span></p>
+          <article class="plan plan--popular reveal" data-plan="6m" data-months="6">
+            <span class="plan__badge">Popular</span>
+            <h3 class="plan__name">6 Months</h3>
+            <p class="plan__price"><span class="plan__cur">$</span><span class="plan__amount">39</span><span class="plan__per">/ 6 months</span></p>
+            <p class="plan__sub"><span class="plan__monthly">$6.50/mo</span><span class="plan__save">Save 28%</span></p>
+            <p class="plan__devices"><span class="js-devices">1 Device</span> · Instant activation</p>
+            <a class="plan__cta" href="#contact" data-plan-name="6 Months">Get 6 Months</a>
             <ul class="plan__list">
-              <li>Everything in 3 Months</li>
-              <li>Priority support</li>
-              <li>Adult content lock</li>
-              <li>Save 33%</li>
+                <li>4K &amp; Full HD Quality</li>
+                <li>PPV, UFC, Boxing, F1 &amp; Super Bowl</li>
+                <li>NBA, NHL, NFL Packages</li>
+                <li>50,000+ Live Channels + Netflix</li>
+                <li>300,000+ Movies &amp; Series (VOD)</li>
+                <li>Updated Series &amp; Movies (2026)</li>
+                <li>Full EPG Guide &amp; Catch-Up TV</li>
+                <li>Works on All Devices</li>
+                <li>Instant Activation</li>
+                <li>24/7 WhatsApp Support</li>
+                <li>No Freezing &amp; No Buffering</li>
+                <li>100% Secure &amp; Private</li>
             </ul>
-            <a class="button-link button-link--accent plan__cta" href="#contact">Choose plan</a>
           </article>
-          <article class="card plan reveal" data-base="89.99">
-            <h3 class="title-lg">12 Months</h3>
-            <p class="plan__price"><span class="plan__amount">$89.99</span><span class="plan__per">/ year</span></p>
+          <article class="plan plan--featured reveal" data-plan="12m" data-months="12">
+            <span class="plan__ribbon">Best value · Free IBO Player Pro</span>
+            <h3 class="plan__name">1 Year</h3>
+            <p class="plan__price"><span class="plan__cur">$</span><span class="plan__amount">49</span><span class="plan__per">/ year</span></p>
+            <p class="plan__sub"><span class="plan__monthly">$4.08/mo</span><span class="plan__save">Save 55%</span></p>
+            <p class="plan__devices"><span class="js-devices">1 Device</span> · Instant activation</p>
+            <div class="plan__bonus">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
+              <div><span class="plan__bonus-tag">Free bonus</span><strong>IBO Player Pro subscription</strong><small>Included at no extra cost</small></div>
+            </div>
+            <a class="plan__cta" href="#contact" data-plan-name="1 Year">Get 1 Year</a>
             <ul class="plan__list">
-              <li>Everything in 6 Months</li>
-              <li>Best value</li>
-              <li>Free setup assistance</li>
-              <li>Save 50%</li>
+                <li>4K &amp; Full HD Quality</li>
+                <li>PPV, UFC, Boxing, F1 &amp; Super Bowl</li>
+                <li>NBA, NHL, NFL Packages</li>
+                <li>50,000+ Live Channels + Netflix</li>
+                <li>300,000+ Movies &amp; Series (VOD)</li>
+                <li>Updated Series &amp; Movies (2026)</li>
+                <li>Full EPG Guide &amp; Catch-Up TV</li>
+                <li>Works on All Devices</li>
+                <li>Instant Activation</li>
+                <li>24/7 WhatsApp Support</li>
+                <li>No Freezing &amp; No Buffering</li>
+                <li>100% Secure &amp; Private</li>
             </ul>
-            <a class="button-link button-link--secondary plan__cta" href="#contact">Choose plan</a>
           </article>
         </div>
-        <p class="plans__note">All plans include a free 24-hour trial. Prices in USD.</p>
+        <p class="plans__note">Prices in USD. One-time payment per period, no contracts, no hidden fees.</p>
       </div>
     </section>
 
@@ -373,7 +423,7 @@
           </details>
           <details class="faq__item">
             <summary>Can I watch on more than one device?</summary>
-            <p>Yes. Install the app on as many devices as you like, and choose a 1, 2 or 3 screen plan depending on how many you want to stream at the same time.</p>
+            <p>Yes. Install the app on as many devices as you like, and choose a plan for 1 to 5 devices depending on how many you want to stream at the same time.</p>
           </details>
           <details class="faq__item">
             <summary>Is there a free trial?</summary>
@@ -418,13 +468,23 @@
               </select>
             </label>
             <label>
+              <span>Devices</span>
+              <select name="devices">
+                <option>1 Device</option>
+                <option>2 Devices</option>
+                <option>3 Devices</option>
+                <option>4 Devices</option>
+                <option>5 Devices</option>
+              </select>
+            </label>
+            <label class="form__full">
               <span>Plan</span>
               <select name="plan">
                 <option>Free 24h trial</option>
                 <option>1 Month</option>
                 <option>3 Months</option>
-                <option selected>6 Months</option>
-                <option>12 Months</option>
+                <option>6 Months</option>
+                <option selected>1 Year</option>
               </select>
             </label>
             <button class="button-link button-link--accent form__submit" type="submit">Request my trial</button>

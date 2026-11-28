@@ -96,23 +96,55 @@
     requestAnimationFrame(step);
   });
 
-  // Pricing: screen multiplier
-  const multipliers = { 1: 1, 2: 1.7, 3: 2.3 };
-  document.querySelectorAll('.toggle__btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.toggle__btn').forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      const m = multipliers[btn.dataset.screens];
-      document.querySelectorAll('.plan').forEach((plan) => {
-        const amt = plan.querySelector('.plan__amount');
-        const price = Math.round(parseFloat(plan.dataset.base) * m) - 0.01;
-        amt.textContent = '$' + price.toFixed(2);
-        amt.classList.remove('is-updating');
-        void amt.offsetWidth;
-        amt.classList.add('is-updating');
-      });
+  // Pricing: device tabs
+  const PRICES = {
+    1: { '1m': 9, '3m': 29, '6m': 39, '12m': 49 },
+    2: { '1m': 18, '3m': 50, '6m': 69, '12m': 89 },
+    3: { '1m': 27, '3m': 75, '6m': 105, '12m': 135 },
+    4: { '1m': 36, '3m': 99, '6m': 140, '12m': 180 },
+    5: { '1m': 45, '3m': 120, '6m': 175, '12m': 225 },
+  };
+  let devices = 1;
+  const tabs = [...document.querySelectorAll('.devtabs__btn')];
+  const tabsWrap = document.querySelector('.devtabs');
+  const bump = (el) => { el.classList.remove('is-updating'); void el.offsetWidth; el.classList.add('is-updating'); };
+  const renderPlans = (n) => {
+    devices = n;
+    const p = PRICES[n];
+    tabs.forEach((t, i) => {
+      const on = Number(t.dataset.devices) === n;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      if (on) tabsWrap.style.setProperty('--i', i);
+    });
+    document.querySelectorAll('.plan').forEach((plan) => {
+      const months = Number(plan.dataset.months);
+      const price = p[plan.dataset.plan];
+      const amt = plan.querySelector('.plan__amount');
+      const mo = plan.querySelector('.plan__monthly');
+      const save = plan.querySelector('.plan__save');
+      amt.textContent = price;
+      mo.textContent = '$' + (price / months).toFixed(2) + '/mo';
+      const pct = Math.round((1 - price / (p['1m'] * months)) * 100);
+      save.hidden = pct <= 0;
+      save.textContent = 'Save ' + pct + '%';
+      plan.querySelector('.js-devices').textContent = n + (n === 1 ? ' Device' : ' Devices');
+      bump(amt); bump(mo);
+    });
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => renderPlans(Number(t.dataset.devices))));
+  tabsWrap.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = Math.min(5, Math.max(1, devices + (e.key === 'ArrowRight' ? 1 : -1)));
+    renderPlans(n); tabs[n - 1].focus();
+  });
+
+  // Plan CTA pre-fills the form
+  document.querySelectorAll('.plan__cta').forEach((a) => {
+    a.addEventListener('click', () => {
+      const f = document.getElementById('contactForm');
+      f.elements.plan.value = a.dataset.planName;
+      f.elements.devices.value = devices + (devices === 1 ? ' Device' : ' Devices');
     });
   });
 
