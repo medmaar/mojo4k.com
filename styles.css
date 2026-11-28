@@ -128,6 +128,11 @@ h1, h2, h3, h4, p { margin: 0; }
   box-shadow: 0 1px 0 var(--line), var(--shadow);
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.03em; font-size: 1.15rem; }
+.brand__logo { height: 42px; width: auto; display: block; }
+.brand__logo--dark { display: none; }
+.nav.is-scrolled .brand__logo--light, body.menu-open .brand__logo--light { display: none; }
+.nav.is-scrolled .brand__logo--dark, body.menu-open .brand__logo--dark { display: block; }
+.brand__logo--footer { display: block !important; height: 52px; }
 .brand__mark {
   width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
   background: var(--accent); color: var(--black); font-size: 0.95rem; font-weight: 700;

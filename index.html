@@ -12,7 +12,9 @@
   <meta property="og:description" content="Live TV, sports, movies and series in crisp 4K on every screen you own." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#1D1D1D" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="images/logo-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:image" content="images/logo-light.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -21,8 +23,8 @@
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a class="brand" href="#top" aria-label="Mojo4K home">
-        <span class="brand__mark" aria-hidden="true">M</span>
-        <span class="brand__name">Mojo4K</span>
+        <img class="brand__logo brand__logo--light" src="images/logo-light.png" alt="Mojo4K" width="116" height="40" />
+        <img class="brand__logo brand__logo--dark" src="images/logo-dark.png" alt="" width="116" height="40" aria-hidden="true" />
       </a>
       <nav class="nav__links" aria-label="Primary">
         <a href="#features">Features</a>
@@ -498,9 +500,8 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <div class="footer__brand">
-        <a class="brand brand--light" href="#top">
-          <span class="brand__mark" aria-hidden="true">M</span>
-          <span class="brand__name">Mojo4K</span>
+        <a class="brand brand--light" href="#top" aria-label="Mojo4K home">
+          <img class="brand__logo brand__logo--footer" src="images/logo-light.png" alt="Mojo4K" width="174" height="60" />
         </a>
         <p>Premium IPTV streaming in 4K. Every channel, every screen.</p>
       </div>
