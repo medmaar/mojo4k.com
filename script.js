@@ -152,25 +152,60 @@
     });
   });
 
-  // Contact form (front-end only)
+  const postOrder = async (payload) => {
+    const res = await fetch('/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...payload, page: location.pathname }),
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok && data.success !== false, data };
+  };
+  const doneMsg = (first, type) =>
+    type === 'trial'
+      ? `Thanks ${first}! Your free trial logins are on their way to your inbox. Check your spam folder if you don't see them in a few minutes.`
+      : type === 'order'
+        ? `Thanks ${first}! We got your order and will email you shortly with payment and activation details.`
+        : `Thanks ${first}! We got your request and will send your trial logins very soon.`;
+
+  // Homepage form: free trial is created automatically, paid plans go to our inbox
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
-  if (form) form.addEventListener('submit', (e) => {
+  if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = form.elements.name;
-    const email = form.elements.email;
+    const el = form.elements;
     let ok = true;
-    [name, email].forEach((f) => {
-      const valid = f.value.trim() && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value));
+    [el.name, el.email].forEach((f) => {
+      const valid = f.value.trim() && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()));
       f.classList.toggle('is-invalid', !valid);
       if (!valid) ok = false;
     });
+    status.classList.remove('is-ok');
     if (!ok) { status.textContent = 'Please add your name and a valid email.'; return; }
-    status.textContent = `Thanks ${name.value.trim().split(' ')[0]}! We'll email your trial details shortly.`;
-    form.reset();
+    const btn = form.querySelector('.form__submit');
+    btn.disabled = true;
+    status.textContent = 'Sending...';
+    const first = el.name.value.trim().split(' ')[0];
+    try {
+      const { ok: sent, data } = await postOrder({
+        name: el.name.value.trim(),
+        email: el.email.value.trim(),
+        device: el.device.value,
+        devices: el.devices.value,
+        plan: el.plan.value,
+      });
+      if (!sent) throw new Error(data.message || 'Request failed');
+      status.classList.add('is-ok');
+      status.textContent = doneMsg(first, data.type);
+      form.reset();
+    } catch (err) {
+      status.textContent = err.message && err.message !== 'Request failed' ? err.message : 'Sorry, something went wrong. Please try again in a moment.';
+    } finally {
+      btn.disabled = false;
+    }
   });
 
-  // Free trial request form (sends to the inbox via FormSubmit)
+  // Free trial page: trial logins are created and emailed instantly
   const trial = document.getElementById('trialForm');
   const tStatus = document.getElementById('trialStatus');
   if (trial) trial.addEventListener('submit', async (e) => {
@@ -192,34 +227,24 @@
     if (el._honey.value) return;
     const btn = trial.querySelector('.form__submit');
     btn.disabled = true;
-    tStatus.textContent = 'Sending...';
+    tStatus.textContent = 'Creating your trial...';
     const first = el.first_name.value.trim();
-    const whatsapp = el.country_code.value + ' ' + el.phone.value.trim();
     const ccOpt = el.country_code.selectedOptions[0];
-    const country = (ccOpt && ccOpt.dataset.country) || '-';
     try {
-      const res = await fetch(trial.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          'First name': first,
-          Email: el.email.value.trim(),
-          Country: country,
-          WhatsApp: whatsapp,
-          Notes: el.notes.value.trim() || '-',
-          _subject: 'New free trial request: ' + first,
-          _replyto: el.email.value.trim(),
-          _template: 'table',
-          _captcha: 'false',
-        }),
+      const { ok: sent, data } = await postOrder({
+        name: first,
+        email: el.email.value.trim(),
+        whatsapp: el.country_code.value + ' ' + el.phone.value.trim(),
+        country: (ccOpt && ccOpt.dataset.country) || '',
+        notes: el.notes.value.trim(),
+        plan: 'Free 24h trial',
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Request failed');
+      if (!sent) throw new Error(data.message || 'Request failed');
       tStatus.classList.add('is-ok');
-      tStatus.textContent = `Thanks ${first}! We got your request and will send your trial logins on WhatsApp or by email right away.`;
+      tStatus.textContent = doneMsg(first, data.type);
       trial.reset();
     } catch (err) {
-      tStatus.textContent = 'Sorry, something went wrong. Please try again in a moment.';
+      tStatus.textContent = err.message && err.message !== 'Request failed' ? err.message : 'Sorry, something went wrong. Please try again in a moment.';
     } finally {
       btn.disabled = false;
     }
