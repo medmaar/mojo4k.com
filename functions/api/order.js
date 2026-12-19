@@ -10,7 +10,8 @@
 //   RESEND_KEY     Resend API key (domain mojo4k.com verified)
 // Optional variables:
 //   PANEL_API_URL  default https://tvpluspanel.ru/api/api.php (falls back to activationpanel.ru)
-//   PANEL_PACK     package/template id to skip the name lookup
+//   PANEL_PACK     package/template id to skip the name lookup (Canada - only = 37912)
+//   SERVER_URL     server/DNS sent to clients, e.g. http://line.example.com:8080
 //   PANEL_TEMPLATE name of the template to look up, default "Canada - only"
 //   ADMIN_EMAIL    default help@mojo4k.com
 //   FROM_EMAIL     default "Mojo4K <help@mojo4k.com>"
@@ -180,12 +181,19 @@ async function createTrial(env, o) {
   if (!r || String(r.status) !== 'true' || !r.url) {
     throw new Error(`panel said: ${(r && (r.message || r.messasge)) || JSON.stringify(data).slice(0, 200)}`);
   }
-  const u = new URL(r.url);
+  // The panel can return the URL without a host ("http:///get.php?..."), so read the
+  // logins with a regex and take the server from SERVER_URL when it is set.
+  const username = (r.url.match(/[?&]username=([^&]+)/) || [])[1] || '';
+  const password = (r.url.match(/[?&]password=([^&]+)/) || [])[1] || '';
+  const fromPanel = (r.url.match(/^(https?:\/\/[^/?#]+)/i) || [])[1] || '';
+  const host = (env.SERVER_URL || fromPanel || 'http://vpn.fanjerseys.space').replace(/\/+$/, '');
+  if (!username || !password) throw new Error(`panel returned no logins: ${r.url}`);
+  if (!host) throw new Error(`line ${username} created but no server URL (set SERVER_URL in Cloudflare)`);
   return {
-    m3u: r.url,
-    host: `${u.protocol}//${u.host}`,
-    username: u.searchParams.get('username') || '',
-    password: u.searchParams.get('password') || '',
+    m3u: `${host}/get.php?username=${username}&password=${password}&type=m3u_plus&output=ts`,
+    host,
+    username,
+    password,
     userId: r.user_id || '',
   };
 }
