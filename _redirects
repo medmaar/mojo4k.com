@@ -231,3 +231,23 @@
 /fr/lecteur-iptv.html /fr/lecteur-iptv/ 301
 /fr/liste-m3u-iptv.html /fr/liste-m3u-iptv/ 301
 /fr/iptv-ne-fonctionne-plus.html /fr/iptv-ne-fonctionne-plus/ 301
+
+# Short and alternate URLs (Dec 2026 audit)
+/buy-iptv-canada /buy-iptv/ 301
+/resellers /iptv-reseller/ 301
+/boxing /iptv-ufc/ 301
+/formula-1 /iptv-f1/ 301
+/football /iptv-soccer/ 301
+/kodi /kodi-iptv/ 301
+/vlc /vlc-iptv/ 301
+/plex /plex-iptv/ 301
+/box /iptv-box/ 301
+/pc /iptv-pc-mac/ 301
+/mac /iptv-pc-mac/ 301
+/iptv-smarters-pro-pc /iptv-pc-mac/ 301
+/flix /flix-iptv/ 301
+/flixiptv /flix-iptv/ 301
+/implayer-iptv /implayer/ 301
+/xciptv-player /xciptv/ 301
+/mytvonline3 /mytvonline/ 301
+/formuler-z11-pro /formuler-z11/ 301

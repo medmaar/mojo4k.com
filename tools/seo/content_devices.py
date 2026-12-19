@@ -177,7 +177,7 @@ dict(
 <h2>\u201cIPTV box with subscription included\u201d: why to be careful</h2>
 <p>Boxes sold with a service preloaded (often on marketplaces, at a premium price) tie your TV to whatever service the seller chose. If that service disappears, the box often becomes useless, and uncertified boxes rarely receive security updates. Buy a reputable box from a regular retailer and choose your subscription separately so you can switch at any time.</p>
 
-<h2>IPTV box prices in Canada</h2>
+<h2>Where to buy an IPTV box in Canada</h2>
 <p>Expect roughly $50 to $100 for a Google TV or Fire TV device, $150 to $250 for a Formuler Z11 model and more for an Nvidia Shield Pro. Prices vary by retailer; Best Buy, Amazon.ca and Walmart carry the mainstream models, while Formuler and MAG are sold through specialist dealers.</p>
 {{plans}}
 """,
