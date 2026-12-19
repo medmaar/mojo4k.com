@@ -452,6 +452,18 @@ body.menu-open .nav__inner { color: var(--text-strong); background: transparent;
 .form__full { grid-column: 1 / -1; }
 .form__submit { grid-column: 1 / -1; min-height: 50px; margin-top: 8px; }
 .form__status { grid-column: 1 / -1; font-size: 0.9rem; min-height: 1.4em; color: var(--yellow); }
+.form textarea {
+  padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); resize: vertical; min-height: 110px;
+  background: rgba(255, 255, 255, 0.06); color: #fff; font: inherit; font-size: 0.95rem;
+  transition: border-color var(--base) var(--ease-out), background var(--base) var(--ease-out);
+}
+.form textarea:focus { outline: none; border-color: var(--accent); background: rgba(255, 255, 255, 0.1); }
+.form input::placeholder, .form textarea::placeholder { color: rgba(255, 255, 255, 0.35); }
+.form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form__status.is-ok { color: #7ee2a8; }
+.trial { padding-top: clamp(110px, 12vw, 150px); }
+.trial .cta__panel { align-items: start; }
+.trial .cta__copy h1 + p { margin-top: 16px; }
 @media (max-width: 860px) { .cta__panel { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .form { grid-template-columns: 1fr; } }
 

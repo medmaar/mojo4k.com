@@ -170,6 +170,58 @@
     form.reset();
   });
 
+  // Free trial request form (sends to the inbox via FormSubmit)
+  const trial = document.getElementById('trialForm');
+  const tStatus = document.getElementById('trialStatus');
+  if (trial) trial.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const el = trial.elements;
+    const checks = [
+      [el.first_name, (v) => v.length > 0],
+      [el.email, (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+      [el.phone, (v) => v.replace(/\D/g, '').length >= 6],
+    ];
+    let ok = true;
+    checks.forEach(([f, test]) => {
+      const valid = test(f.value.trim());
+      f.classList.toggle('is-invalid', !valid);
+      if (!valid) ok = false;
+    });
+    tStatus.classList.remove('is-ok');
+    if (!ok) { tStatus.textContent = 'Please add your first name, a valid email and your WhatsApp number.'; return; }
+    if (el._honey.value) return;
+    const btn = trial.querySelector('.form__submit');
+    btn.disabled = true;
+    tStatus.textContent = 'Sending...';
+    const first = el.first_name.value.trim();
+    const whatsapp = el.country_code.value + ' ' + el.phone.value.trim();
+    try {
+      const res = await fetch(trial.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          'First name': first,
+          Email: el.email.value.trim(),
+          WhatsApp: whatsapp,
+          Notes: el.notes.value.trim() || '-',
+          _subject: 'New free trial request: ' + first,
+          _replyto: el.email.value.trim(),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Request failed');
+      tStatus.classList.add('is-ok');
+      tStatus.textContent = `Thanks ${first}! We got your request and will send your trial details on WhatsApp or by email shortly.`;
+      trial.reset();
+    } catch (err) {
+      tStatus.textContent = 'Sorry, something went wrong. Please try again in a moment.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();

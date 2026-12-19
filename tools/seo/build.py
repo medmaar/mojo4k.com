@@ -102,8 +102,8 @@ def plans_html(lang):
 
 def cta_inline(lang):
     if lang == "fr":
-        return '<p class="note note--accent"><b>Testez avant de payer</b>Mojo4K offre un essai gratuit de 24 heures sur votre propre appareil. <a href="/iptv-free-trial/">Demandez votre essai</a> ou <a href="/#pricing">comparez les forfaits</a>.</p>'
-    return '<p class="note note--accent"><b>Test it before you pay</b>Mojo4K includes a free 24-hour trial on your own device. <a href="/iptv-free-trial/">Request your trial</a> or <a href="/#pricing">compare plans</a>.</p>'
+        return '<p class="note note--accent"><b>Testez avant de payer</b>Mojo4K offre un essai gratuit de 24 heures sur votre propre appareil. <a href="/free-trial/">Demandez votre essai</a> ou <a href="/#pricing">comparez les forfaits</a>.</p>'
+    return '<p class="note note--accent"><b>Test it before you pay</b>Mojo4K includes a free 24-hour trial on your own device. <a href="/free-trial/">Request your trial</a> or <a href="/#pricing">compare plans</a>.</p>'
 
 def sources_html(p):
     lang = p.get("lang", "en")
@@ -157,7 +157,7 @@ def nav_html(p):
         <img class="brand__logo brand__logo--dark" src="/images/logo-dark.png" alt="" width="122" height="40" aria-hidden="true" />
       </a>
       <nav class="nav__links" aria-label="Primary">{items}</nav>
-      <a class="button-link button-link--primary nav__cta" href="/iptv-free-trial/">{s["trial"]}</a>
+      <a class="button-link button-link--primary nav__cta" href="/free-trial/">{s["trial"]}</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
         <span></span><span></span>
       </button>
@@ -327,7 +327,7 @@ def cta_html(p):
           </div>
           <div class="cta-simple">
             <div class="hero__actions">
-              <a class="button-link button-link--accent" href="/#contact">{s["cta_btn"]}</a>
+              <a class="button-link button-link--accent" href="/free-trial/">{s["cta_btn"]}</a>
               <a class="button-link button-link--ghost" href="/#pricing">{s["cta_btn2"]}</a>
             </div>
           </div>
@@ -414,7 +414,7 @@ def page_html(p):
         <h1>{esc(p["h1"])}</h1>
         <p class="page-hero__lede">{links(p["lede"], p["slug"])}</p>
         <div class="page-hero__actions">
-          <a class="button-link button-link--light" href="/iptv-free-trial/">{s["trial"]}</a>
+          <a class="button-link button-link--light" href="/free-trial/">{s["trial"]}</a>
           <a class="button-link button-link--ghost" href="/#pricing">{s["plans"]}</a>
         </div>
         <p class="page-hero__meta">{s["by"]} · {s["updated"]} <time datetime="{UPDATED}">{UPDATED_HUMAN if lang == "en" else "19 décembre 2026"}</time></p>
@@ -493,7 +493,7 @@ def main():
       <p class="eyebrow eyebrow--light">Error 404</p>
       <h1>This page has left the building</h1>
       <p class="page-hero__lede">The link may be old or mistyped. Try one of our main guides below, or head back to the <a href="/" style="text-decoration:underline">homepage</a>.</p>
-      <div class="page-hero__actions"><a class="button-link button-link--light" href="/">Go to homepage</a><a class="button-link button-link--ghost" href="/iptv-free-trial/">Start free trial</a></div>
+      <div class="page-hero__actions"><a class="button-link button-link--light" href="/">Go to homepage</a><a class="button-link button-link--ghost" href="/free-trial/">Start free trial</a></div>
     </div></section>
     <section class="section"><div class="wrap"><div class="section__head"><p class="eyebrow">Popular guides</p><h2 class="headline">Where would you like to go?</h2></div><div class="related">{links404}</div></div></section>
   </main>
@@ -503,7 +503,89 @@ def main():
 </html>
 '''
     with open(os.path.join(ROOT, "404.html"), "w") as f: f.write(page404)
+    build_trial_page()
     print(f"built {len(PAGES)} pages + sitemap.xml ({len(urls)} URLs)")
+
+# ---------- Free trial request page (/free-trial/) ----------
+TRIAL_ENDPOINT = "https://formsubmit.co/ajax/leveur.banmo@outlook.com"
+COUNTRY_CODES = [
+  ("Canada", "+1"), ("United States", "+1"), ("France", "+33"), ("Belgium", "+32"), ("Switzerland", "+41"),
+  ("United Kingdom", "+44"), ("Ireland", "+353"), ("Germany", "+49"), ("Netherlands", "+31"), ("Spain", "+34"),
+  ("Portugal", "+351"), ("Italy", "+39"), ("Morocco", "+212"), ("Algeria", "+213"), ("Tunisia", "+216"),
+  ("Egypt", "+20"), ("Lebanon", "+961"), ("Saudi Arabia", "+966"), ("United Arab Emirates", "+971"), ("Qatar", "+974"),
+  ("Kuwait", "+965"), ("Turkey", "+90"), ("Senegal", "+221"), ("Ivory Coast", "+225"), ("Cameroon", "+237"),
+  ("Haiti", "+509"), ("Mexico", "+52"), ("Brazil", "+55"), ("Colombia", "+57"), ("India", "+91"),
+  ("Pakistan", "+92"), ("Philippines", "+63"), ("Vietnam", "+84"), ("China", "+86"), ("Australia", "+61"),
+  ("Sweden", "+46"), ("Norway", "+47"), ("Denmark", "+45"), ("Poland", "+48"), ("Greece", "+30"),
+]
+
+def build_trial_page():
+    nf = dict(slug="free-trial", nav="Free trial", lang="en")
+    opts = "".join(f'<option value="{c}"{" selected" if i == 0 else ""}>{esc(n)} ({c})</option>' for i, (n, c) in enumerate(COUNTRY_CODES))
+    page = f'''<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get Your Free 24h Trial | Mojo4K</title>
+  <meta name="description" content="Request your free 24-hour Mojo4K IPTV trial. Leave your name, email and WhatsApp number and we will send your login details in minutes." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="{SITE}/free-trial/" />
+  <meta name="theme-color" content="#1D1D1D" />
+  <link rel="icon" href="/images/logo-icon.png" type="image/png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+{nav_html(nf)}
+  <main id="main">
+    <section class="section cta trial">
+      <div class="wrap">
+        <div class="cta__panel">
+          <img class="cta__bg" src="/images/nhl-composite-sm.jpg" alt="" decoding="async" width="{_size("nhl-composite-sm.jpg")[0]}" height="{_size("nhl-composite-sm.jpg")[1]}" />
+          <div class="cta__copy">
+            <p class="eyebrow eyebrow--light">Free 24h trial</p>
+            <h1 class="headline headline--light">Get your free trial</h1>
+            <p>Fill in the form and we will send your trial details by WhatsApp or email, usually within 5 to 15 minutes.</p>
+            <p class="cta__trust">No card needed · No contract · 24/7 support</p>
+          </div>
+          <form class="form" id="trialForm" action="{TRIAL_ENDPOINT}" method="POST" novalidate>
+            <label class="form__full">
+              <span>First name</span>
+              <input type="text" name="first_name" autocomplete="given-name" required />
+            </label>
+            <label class="form__full">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+            <label>
+              <span>Country code</span>
+              <select name="country_code" autocomplete="tel-country-code">{opts}</select>
+            </label>
+            <label>
+              <span>WhatsApp number</span>
+              <input type="tel" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="514 555 0123" required />
+            </label>
+            <label class="form__full">
+              <span>Notes (optional)</span>
+              <textarea name="notes" rows="4" placeholder="Your device, favourite channels or any question"></textarea>
+            </label>
+            <input type="text" name="_honey" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="button-link button-link--accent form__submit" type="submit">Submit</button>
+            <p class="form__status" id="trialStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+{footer_html()}
+  <script src="/script.js" defer></script>
+</body>
+</html>
+'''
+    os.makedirs(os.path.join(ROOT, "free-trial"), exist_ok=True)
+    with open(os.path.join(ROOT, "free-trial", "index.html"), "w") as f: f.write(page)
 
 if __name__ == "__main__":
     main()
