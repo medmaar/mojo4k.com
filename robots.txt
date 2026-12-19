@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+# AI search crawlers are welcome (search visibility, citations)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://mojo4k.com/sitemap.xml

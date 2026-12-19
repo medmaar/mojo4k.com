@@ -1,0 +1,391 @@
+#!/usr/bin/env python3
+"""Static SEO page generator for mojo4k.com.
+
+Run from the repo root:  python3 tools/seo/build.py
+Writes /<slug>/index.html for every page in the content modules, plus sitemap.xml.
+Body shortcuts:  [[slug|anchor]] -> internal link (build fails on unknown slugs)
+                 [[/#pricing|anchor]] -> raw internal path
+                 {{plans}} -> compact pricing cards,  {{cta}} -> inline trial call-out
+"""
+import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from content_core import PAGES as P1
+from content_devices import PAGES as P2
+from content_apps import PAGES as P3
+from content_info import PAGES as P4
+
+SITE = "https://mojo4k.com"
+UPDATED = "2026-12-19"
+UPDATED_HUMAN = "December 19, 2026"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+PAGES = P1 + P2 + P3 + P4
+BY = {p["slug"]: p for p in PAGES}
+assert len(BY) == len(PAGES), "duplicate slug"
+
+from PIL import Image as _Im
+def _size(name):
+    try: return _Im.open(os.path.join(ROOT, "images", name)).size
+    except Exception: return (900, 506)
+
+def url(slug): return f"{SITE}/{slug}/"
+def esc(s): return html.escape(s, quote=True)
+
+STR = {
+  "en": dict(home="Home", trial="Start free trial", plans="See plans", updated="Last updated", toc="On this page",
+             faq_eyebrow="FAQ", faq_title="Questions, answered", related_eyebrow="Keep reading", related_title="Related guides",
+             cta_eyebrow="Get started", cta_title="Try Mojo4K free for 24 hours", cta_text="Test every channel, the TV guide and 4K picture quality on your own device before you pay. No card, no contract.",
+             cta_btn="Get my free trial", cta_btn2="Compare plans", quick="Quick answer", by="By the Mojo4K team"),
+  "fr": dict(home="Accueil", trial="Essai gratuit", plans="Voir les forfaits", updated="Mis à jour le", toc="Sur cette page",
+             faq_eyebrow="FAQ", faq_title="Vos questions, nos réponses", related_eyebrow="À lire aussi", related_title="Guides connexes",
+             cta_eyebrow="Pour commencer", cta_title="Essayez Mojo4K gratuitement pendant 24 heures", cta_text="Testez les chaînes, le guide télé et la qualité 4K sur votre propre appareil avant de payer. Sans carte, sans contrat.",
+             cta_btn="Obtenir mon essai gratuit", cta_btn2="Comparer les forfaits", quick="Réponse rapide", by="Par l’équipe Mojo4K"),
+}
+
+LINK_RE = re.compile(r"\[\[([^|\]]+)\|([^\]]+)\]\]")
+def links(text, src):
+    def rep(m):
+        target, anchor = m.group(1).strip(), m.group(2)
+        if target.startswith("/") or target.startswith("http"):
+            href = target
+        else:
+            if target not in BY: raise SystemExit(f"[{src}] unknown link target: {target}")
+            href = f"/{target}/"
+        return f'<a href="{href}">{anchor}</a>'
+    return LINK_RE.sub(rep, text)
+
+def slugify(t):
+    t = re.sub(r"<[^>]+>", "", t).lower()
+    t = re.sub(r"[^a-z0-9]+", "-", t.encode("ascii", "ignore").decode()).strip("-")
+    return t[:60]
+
+def plans_html(lang):
+    per = {"en": ["/ month", "/ 3 months", "/ 6 months", "/ year"], "fr": ["/ mois", "/ 3 mois", "/ 6 mois", "/ an"]}[lang]
+    names = {"en": ["1 Month", "3 Months", "6 Months", "1 Year"], "fr": ["1 mois", "3 mois", "6 mois", "1 an"]}[lang]
+    note = {"en": "Prices in USD for 1 device. Up to 5 devices available. One-time payment, no contract.",
+            "fr": "Prix en USD pour 1 appareil. Jusqu’à 5 appareils. Paiement unique, sans contrat."}[lang]
+    cards = []
+    for i, (n, pr, pe) in enumerate(zip(names, [9, 29, 39, 49], per)):
+        best = " mini-plan--best" if i == 3 else ""
+        extra = " · + IBO Player Pro" if i == 3 else ""
+        cards.append(f'<a class="mini-plan{best}" href="/#pricing"><b>{n}</b><strong>${pr}</strong><span>{pe}{extra}</span></a>')
+    return f'<div class="mini-plans">{"".join(cards)}</div><p class="meta" style="max-width:none;font-size:.88rem">{note}</p>'
+
+def cta_inline(lang):
+    if lang == "fr":
+        return '<p class="note note--accent"><b>Testez avant de payer</b>Mojo4K offre un essai gratuit de 24 heures sur votre propre appareil. <a href="/iptv-free-trial/">Demandez votre essai</a> ou <a href="/#pricing">comparez les forfaits</a>.</p>'
+    return '<p class="note note--accent"><b>Test it before you pay</b>Mojo4K includes a free 24-hour trial on your own device. <a href="/iptv-free-trial/">Request your trial</a> or <a href="/#pricing">compare plans</a>.</p>'
+
+def render_body(p):
+    b = p["body"].replace("{{plans}}", plans_html(p.get("lang", "en"))).replace("{{cta}}", cta_inline(p.get("lang", "en")))
+    b = links(b, p["slug"])
+    toc = []
+    def h2(m):
+        attrs, inner = m.group(1), m.group(2)
+        hid = re.search(r'id="([^"]+)"', attrs)
+        hid = hid.group(1) if hid else slugify(inner)
+        toc.append((hid, re.sub(r"<[^>]+>", "", inner)))
+        return f'<h2 id="{hid}">{inner}</h2>'
+    b = re.sub(r"<h2([^>]*)>(.*?)</h2>", h2, b, flags=re.S)
+    return b, toc
+
+NAV = [("Devices", "/iptv-devices/"), ("Apps", "/iptv-apps/"), ("Canada", "/iptv-canada/"), ("Pricing", "/iptv-subscription/"), ("FAQ", "/iptv-faq/")]
+FOOT = [
+  ("Service", ["iptv-canada", "best-iptv-canada", "iptv-subscription", "iptv-free-trial", "iptv-sports", "4k-iptv", "iptv-quebec", "iptv-edmonton"]),
+  ("Devices", ["iptv-devices", "iptv-firestick", "iptv-box", "formuler-z11", "mag-box-iptv", "iptv-samsung-tv", "iptv-lg-tv", "iptv-apple-tv", "iptv-roku", "iptv-pc-mac", "iptv-android-tv"]),
+  ("Apps", ["iptv-apps", "tivimate", "iptv-smarters-pro", "implayer", "xciptv", "stbemu-pro", "smart-iptv", "flix-iptv", "vlc-iptv", "kodi-iptv", "plex-iptv"]),
+  ("Guides", ["what-is-iptv", "is-iptv-legal-canada", "iptv-m3u-playlist", "xtream-codes-iptv", "iptv-buffering-fix", "iptv-reddit", "iptv-faq", "fr/iptv-quebec"]),
+]
+
+def nav_html(p):
+    s = STR[p.get("lang", "en")]
+    items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == "/"+p["slug"]+"/" else ""}>{t}</a>' for t, h in NAV)
+    mob = "".join(f'<a href="{h}">{t}</a>' for t, h in NAV) + '<a href="/#contact">Contact</a>'
+    return f'''  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav nav--solid is-scrolled" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="/" aria-label="Mojo4K home">
+        <img class="brand__logo brand__logo--light" src="/images/logo-light.png" alt="Mojo4K" width="122" height="40" />
+        <img class="brand__logo brand__logo--dark" src="/images/logo-dark.png" alt="" width="122" height="40" aria-hidden="true" />
+      </a>
+      <nav class="nav__links" aria-label="Primary">{items}</nav>
+      <a class="button-link button-link--primary nav__cta" href="/iptv-free-trial/">{s["trial"]}</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay" hidden>
+    <nav aria-label="Mobile">{mob}</nav>
+  </div>
+'''
+
+def footer_html():
+    cols = []
+    for title, slugs in FOOT:
+        a = "".join(f'<a href="/{x}/">{esc(BY[x]["nav"])}</a>' for x in slugs)
+        cols.append(f"<div><h4>{title}</h4>{a}</div>")
+    return f'''  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <a class="brand brand--light" href="/" aria-label="Mojo4K home">
+          <img class="brand__logo brand__logo--footer" src="/images/logo-light.png" alt="Mojo4K" width="182" height="60" loading="lazy" />
+        </a>
+        <p>Premium IPTV streaming in 4K for Canada. Every channel, every screen.</p>
+      </div>
+      <div class="footer__cols footer__cols--wide">{"".join(cols)}</div>
+      <p class="footer__word" aria-hidden="true">Mojo4K</p>
+      <div class="footer__base">
+        <span>© <span id="year">2026</span> Mojo4K. All rights reserved.</span>
+        <a href="#main">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+'''
+
+def crumbs(p):
+    s = STR[p.get("lang", "en")]
+    chain = [(s["home"], "/")]
+    par = p.get("parent")
+    if par: chain.append((BY[par]["nav"], f"/{par}/"))
+    chain.append((p["nav"], f"/{p['slug']}/"))
+    return chain
+
+def jsonld(p, toc):
+    chain = crumbs(p)
+    bc = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + h} for i, (n, h) in enumerate(chain)]}
+    page_type = p.get("schema", "Article")
+    main = {"@type": page_type, "@id": url(p["slug"]) + "#page", "url": url(p["slug"]), "name": p["title"],
+            "headline": p["h1"], "description": p["desc"], "inLanguage": "fr-CA" if p.get("lang") == "fr" else "en-CA",
+            "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#organization"},
+            "author": {"@id": SITE + "/#organization"},
+            "image": f"{SITE}/images/og/{p.get('img', 'hockey-canada')}.jpg",
+            "datePublished": UPDATED, "dateModified": UPDATED, "breadcrumb": {"@id": url(p["slug"]) + "#breadcrumb"}}
+    if page_type == "CollectionPage":
+        main.pop("headline"); main.pop("author")
+        main["mainEntity"] = {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": url(c), "name": BY[c]["nav"]} for i, c in enumerate(p.get("children", []))]}
+    bc["@id"] = url(p["slug"]) + "#breadcrumb"
+    faq = {"@type": "FAQPage", "@id": url(p["slug"]) + "#faq", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", links(a, p["slug"]))}}
+        for q, a in p["faqs"]]}
+    graph = {"@context": "https://schema.org", "@graph": [main, bc, faq]}
+    return json.dumps(graph, ensure_ascii=False, indent=1)
+
+def related_html(p):
+    s = STR[p.get("lang", "en")]
+    cards = []
+    for r in p["related"]:
+        if r not in BY: raise SystemExit(f"[{p['slug']}] unknown related: {r}")
+        q = BY[r]
+        cards.append(f'<a class="card related__card" href="/{r}/"><small>{esc(q.get("cluster", "Guide"))}</small>'
+                     f'<span class="title-lg">{esc(q["nav"])}</span><p>{esc(q["card"])}</p></a>')
+    return f'''    <section class="section band">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">{s["related_eyebrow"]}</p>
+          <h2 class="headline">{s["related_title"]}</h2>
+        </div>
+        <div class="related">{"".join(cards)}</div>
+      </div>
+    </section>
+'''
+
+def faq_html(p):
+    s = STR[p.get("lang", "en")]
+    items = "".join(f'<details class="faq__item"><summary>{esc(q)}</summary><p>{links(a, p["slug"])}</p></details>' for q, a in p["faqs"])
+    return f'''    <section class="section" id="faq">
+      <div class="wrap faq">
+        <div class="section__head">
+          <p class="eyebrow">{s["faq_eyebrow"]}</p>
+          <h2 class="headline">{s["faq_title"]}</h2>
+          <p class="meta">More answers in the <a class="link" href="/iptv-faq/">IPTV FAQ</a>.</p>
+        </div>
+        <div class="faq__list">{items}</div>
+      </div>
+    </section>
+'''
+
+def cta_html(p):
+    s = STR[p.get("lang", "en")]
+    img = p.get("cta_img", "nhl-composite")
+    return f'''    <section class="section cta" id="contact">
+      <div class="wrap">
+        <div class="cta__panel">
+          <img class="cta__bg" src="/images/{img}-sm.jpg" alt="" loading="lazy" decoding="async" width="{_size(img + "-sm.jpg")[0]}" height="{_size(img + "-sm.jpg")[1]}" />
+          <div class="cta__copy">
+            <p class="eyebrow eyebrow--light">{s["cta_eyebrow"]}</p>
+            <h2 class="headline headline--light">{s["cta_title"]}</h2>
+            <p>{s["cta_text"]}</p>
+          </div>
+          <div class="cta-simple">
+            <div class="hero__actions">
+              <a class="button-link button-link--accent" href="/#contact">{s["cta_btn"]}</a>
+              <a class="button-link button-link--ghost" href="/#pricing">{s["cta_btn2"]}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+'''
+
+def page_html(p):
+    lang = p.get("lang", "en")
+    s = STR[lang]
+    body, toc = render_body(p)
+    img = p.get("img", "hockey-canada")
+    canon = url(p["slug"])
+    alt = p.get("alt")
+    hreflang = ""
+    if alt:
+        me, other = ("fr-CA", "en-CA") if lang == "fr" else ("en-CA", "fr-CA")
+        hreflang = (f'  <link rel="alternate" hreflang="{me}" href="{canon}" />\n'
+                    f'  <link rel="alternate" hreflang="{other}" href="{url(alt)}" />\n'
+                    f'  <link rel="alternate" hreflang="x-default" href="{url(p["slug"] if lang == "en" else alt)}" />\n')
+    chain = crumbs(p)
+    crumb_li = "".join(f'<li><a href="{h}">{esc(n)}</a></li>' if i < len(chain) - 1 else f'<li aria-current="page">{esc(n)}</li>'
+                       for i, (n, h) in enumerate(chain))
+    toc_html = ""
+    if len(toc) >= 3:
+        toc_html = '<nav class="toc" aria-label="Table of contents"><p>' + s["toc"] + '</p><ol>' + "".join(
+            f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc) + '</ol></nav>'
+    lang_switch = ""
+    if alt:
+        lang_switch = f'<p class="lang-switch"><a href="/{alt}/" hreflang="{"en-CA" if lang == "fr" else "fr-CA"}">{"Read in English" if lang == "fr" else "Lire en français"}</a></p>'
+    return f'''<!doctype html>
+<html lang="{"fr-CA" if lang == "fr" else "en-CA"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{esc(p["title"])}</title>
+  <meta name="description" content="{esc(p["desc"])}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="{canon}" />
+{hreflang}  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mojo4K" />
+  <meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}" />
+  <meta property="og:title" content="{esc(p["title"])}" />
+  <meta property="og:description" content="{esc(p["desc"])}" />
+  <meta property="og:url" content="{canon}" />
+  <meta property="og:image" content="{SITE}/images/og/{img}.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{esc(p["h1"])}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(p["title"])}" />
+  <meta name="twitter:description" content="{esc(p["desc"])}" />
+  <meta name="twitter:image" content="{SITE}/images/og/{img}.jpg" />
+  <meta name="theme-color" content="#1D1D1D" />
+  <link rel="icon" href="/images/logo-icon.png" type="image/png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="/images/{img}-sm.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{jsonld(p, toc)}
+  </script>
+</head>
+<body>
+{nav_html(p)}
+  <main id="main">
+    <section class="page-hero">
+      <div class="page-hero__frame">
+        <img class="page-hero__bg" src="/images/{img}-sm.jpg" srcset="/images/{img}-sm.jpg 900w, /images/{img}.jpg {_size(img + ".jpg")[0]}w" sizes="100vw" alt="" width="{_size(img + "-sm.jpg")[0]}" height="{_size(img + "-sm.jpg")[1]}" fetchpriority="high" style="object-position:{p.get("pos", "center 35%")}" />
+        <ol class="crumbs" aria-label="Breadcrumb">{crumb_li}</ol>
+        <p class="eyebrow eyebrow--light">{esc(p["eyebrow"])}</p>
+        <h1>{esc(p["h1"])}</h1>
+        <p class="page-hero__lede">{links(p["lede"], p["slug"])}</p>
+        <div class="page-hero__actions">
+          <a class="button-link button-link--light" href="/iptv-free-trial/">{s["trial"]}</a>
+          <a class="button-link button-link--ghost" href="/#pricing">{s["plans"]}</a>
+        </div>
+        <p class="page-hero__meta">{s["by"]} · {s["updated"]} <time datetime="{UPDATED}">{UPDATED_HUMAN if lang == "en" else "19 décembre 2026"}</time></p>
+        {lang_switch}
+      </div>
+      <div class="answer"><span class="answer__tag">{s["quick"]}</span><p>{links(p["answer"], p["slug"])}</p></div>
+    </section>
+
+    <section class="section">
+      <div class="wrap article">
+        {toc_html}
+        <article class="prose">
+{body}
+        </article>
+      </div>
+    </section>
+
+{faq_html(p)}{related_html(p)}{cta_html(p)}  </main>
+
+{footer_html()}
+  <script src="/script.js" defer></script>
+</body>
+</html>
+'''
+
+def main():
+    for p in PAGES:
+        for k in ("slug", "nav", "title", "desc", "h1", "eyebrow", "lede", "answer", "body", "faqs", "related", "card"):
+            if k not in p: raise SystemExit(f"{p.get('slug')}: missing {k}")
+        if not (30 <= len(p["title"]) <= 65): print(f"warn title length {len(p['title'])}: {p['slug']}")
+        if not (110 <= len(p["desc"]) <= 165): print(f"warn desc length {len(p['desc'])}: {p['slug']}")
+        if len(p["faqs"]) < 4: print(f"warn few faqs: {p['slug']}")
+        out = os.path.join(ROOT, p["slug"], "index.html")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w") as f: f.write(page_html(p))
+    # orphan check: every page must be linked from somewhere else (body/related/footer/children)
+    linked = set(x for _, sl in FOOT for x in sl)
+    for p in PAGES:
+        linked.update(p["related"]); linked.update(p.get("children", []))
+        linked.update(m.group(1) for m in LINK_RE.finditer(p["body"]))
+    for p in PAGES:
+        if p["slug"] not in linked: print("warn orphan:", p["slug"])
+    # sitemap
+    urls = [(SITE + "/", "1.0")] + [(url(p["slug"]), "0.8" if p.get("schema") == "CollectionPage" or p.get("pillar") else "0.7") for p in PAGES]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for u, pr in urls:
+        sm.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{UPDATED}</lastmod>\n    <priority>{pr}</priority>")
+        slug = u[len(SITE) + 1:].strip("/")
+        p = BY.get(slug)
+        if p and p.get("alt"):
+            for s2, hl in ((p["slug"], "fr-CA" if p.get("lang") == "fr" else "en-CA"), (p["alt"], "en-CA" if p.get("lang") == "fr" else "fr-CA")):
+                sm.append(f'    <xhtml:link rel="alternate" hreflang="{hl}" href="{url(s2)}" />')
+        sm.append("  </url>")
+    sm.append("</urlset>")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w") as f: f.write("\n".join(sm) + "\n")
+    # 404 page (noindex) reusing the shell
+    nf = dict(slug="404", nav="Page not found", lang="en")
+    links404 = "".join(f'<a class="card related__card" href="/{x}/"><small>{esc(BY[x].get("cluster","Guide"))}</small><span class="title-lg">{esc(BY[x]["nav"])}</span><p>{esc(BY[x]["card"])}</p></a>'
+                       for x in ["iptv-canada", "iptv-devices", "iptv-apps", "iptv-subscription", "iptv-free-trial", "iptv-faq", "iptv-buffering-fix", "what-is-iptv"])
+    page404 = f'''<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found | Mojo4K</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="/images/logo-icon.png" type="image/png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+{nav_html(nf)}
+  <main id="main">
+    <section class="page-hero"><div class="page-hero__frame">
+      <p class="eyebrow eyebrow--light">Error 404</p>
+      <h1>This page has left the building</h1>
+      <p class="page-hero__lede">The link may be old or mistyped. Try one of our main guides below, or head back to the <a href="/" style="text-decoration:underline">homepage</a>.</p>
+      <div class="page-hero__actions"><a class="button-link button-link--light" href="/">Go to homepage</a><a class="button-link button-link--ghost" href="/iptv-free-trial/">Start free trial</a></div>
+    </div></section>
+    <section class="section"><div class="wrap"><div class="related">{links404}</div></div></section>
+  </main>
+{footer_html()}
+  <script src="/script.js" defer></script>
+</body>
+</html>
+'''
+    with open(os.path.join(ROOT, "404.html"), "w") as f: f.write(page404)
+    print(f"built {len(PAGES)} pages + sitemap.xml ({len(urls)} URLs)")
+
+if __name__ == "__main__":
+    main()

@@ -6,7 +6,7 @@
   const hero = document.getElementById('heroFrame');
   const onScroll = () => {
     const y = window.scrollY;
-    nav.classList.toggle('is-scrolled', y > window.innerHeight * 0.6);
+    if (!nav.classList.contains('nav--solid')) nav.classList.toggle('is-scrolled', y > window.innerHeight * 0.6);
 
     // Hero frame shrinks into a rounded card as you scroll (Conwest-style)
     if (hero && !reduce) {
@@ -51,7 +51,7 @@
 
   // Active nav link
   const links = [...document.querySelectorAll('.nav__links a')];
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const sections = links.filter((a) => a.getAttribute('href').startsWith('#')).map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (en.isIntersecting) {
@@ -105,8 +105,9 @@
     5: { '1m': 45, '3m': 120, '6m': 175, '12m': 225 },
   };
   let devices = 1;
-  const tabs = [...document.querySelectorAll('.devtabs__btn')];
   const tabsWrap = document.querySelector('.devtabs');
+  if (tabsWrap) {
+  const tabs = [...document.querySelectorAll('.devtabs__btn')];
   const bump = (el) => { el.classList.remove('is-updating'); void el.offsetWidth; el.classList.add('is-updating'); };
   const renderPlans = (n) => {
     devices = n;
@@ -139,10 +140,13 @@
     renderPlans(n); tabs[n - 1].focus();
   });
 
+  }
+
   // Plan CTA pre-fills the form
   document.querySelectorAll('.plan__cta').forEach((a) => {
     a.addEventListener('click', () => {
       const f = document.getElementById('contactForm');
+      if (!f) return;
       f.elements.plan.value = a.dataset.planName;
       f.elements.devices.value = devices + (devices === 1 ? ' Device' : ' Devices');
     });
@@ -151,7 +155,7 @@
   // Contact form (front-end only)
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
-  form.addEventListener('submit', (e) => {
+  if (form) form.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = form.elements.name;
     const email = form.elements.email;
@@ -166,5 +170,6 @@
     form.reset();
   });
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
