@@ -533,7 +533,7 @@ def build_trial_page():
   <link rel="icon" href="/images/logo-icon.png" type="image/png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261219b" />
 </head>
 <body>
 {nav_html(nf)}

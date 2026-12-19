@@ -479,8 +479,12 @@ body.menu-open .nav__inner { color: var(--text-strong); background: transparent;
 .trial__price strong { font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; color: var(--accent); }
 .trial__price span { font-size: 0.9rem; color: var(--muted); }
 .trial__intro { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
-.trial { background: var(--band); }
-.trial__card { position: relative; background: #1d1d1d; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45); }
+.trial { background: #121212; color: #fff; }
+.trial .headline { color: #fff; }
+.trial__price span, .trial__intro { color: rgba(255, 255, 255, 0.7); }
+.trial__card { position: relative; overflow: hidden; width: 100%; max-width: 100%; background: #1f1f1f; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.8); }
+.trial__card .form { width: 100%; }
+.trial__card .form input, .trial__card .form select, .trial__card .form textarea { width: 100%; max-width: 100%; min-width: 0; }
 .trial__card .form--light label { color: rgba(255, 255, 255, 0.85); }
 .trial__card .form--light input, .trial__card .form--light select, .trial__card .form--light textarea { border-color: transparent; }
 .trial__card .form--light input.is-invalid { border-color: #ff5a4f; }
