@@ -213,7 +213,7 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Request failed');
       tStatus.classList.add('is-ok');
-      tStatus.textContent = `Thanks ${first}! We got your request and will send your trial details on WhatsApp or by email shortly.`;
+      tStatus.textContent = `Thanks ${first}! We got your request and will send your trial logins on WhatsApp or by email right away.`;
       trial.reset();
     } catch (err) {
       tStatus.textContent = 'Sorry, something went wrong. Please try again in a moment.';
