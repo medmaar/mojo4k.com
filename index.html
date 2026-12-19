@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mojo4K: Premium 4K IPTV Service | Free 24h Trial</title>
   <meta name="description" content="Mojo4K is a premium 4K IPTV service for Canada: live TV, NHL, NFL, UFC and VOD on every screen. Plans from $9/month, instant activation, free 24-hour trial." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -21,11 +21,12 @@
   <meta name="twitter:title" content="Mojo4K: Premium 4K IPTV Service | Free 24h Trial" />
   <meta name="twitter:description" content="Live TV, sports, movies and series in crisp 4K on every screen you own." />
   <meta name="twitter:image" content="https://mojo4k.com/images/og/hockey-canada.jpg" />
+  <meta name="twitter:image:alt" content="Mojo4K premium 4K IPTV" />
   <meta name="theme-color" content="#1D1D1D" />
   <link rel="icon" href="images/logo-icon.png" type="image/png" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="preload" as="image" href="images/hockey-canada.jpg" imagesrcset="images/hockey-canada-sm.jpg 900w, images/hockey-canada.jpg 1920w" imagesizes="100vw" />
+  <link rel="preload" as="image" href="images/hockey-canada.jpg" imagesrcset="images/hockey-canada-sm.jpg 900w, images/hockey-canada.jpg 1920w" imagesizes="100vw" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
 {
@@ -38,7 +39,9 @@
    "url": "https://mojo4k.com/",
    "logo": {
     "@type": "ImageObject",
-    "url": "https://mojo4k.com/images/logo-dark.png"
+    "url": "https://mojo4k.com/images/logo-dark.png",
+    "width": 486,
+    "height": 160
    },
    "description": "Premium 4K IPTV streaming service for Canada.",
    "areaServed": {
@@ -60,7 +63,10 @@
    "@id": "https://mojo4k.com/#website",
    "url": "https://mojo4k.com/",
    "name": "Mojo4K",
-   "inLanguage": "en-CA",
+   "inLanguage": [
+    "en-CA",
+    "fr-CA"
+   ],
    "publisher": {
     "@id": "https://mojo4k.com/#organization"
    }
@@ -73,10 +79,29 @@
    "isPartOf": {
     "@id": "https://mojo4k.com/#website"
    },
-   "about": {
-    "@id": "https://mojo4k.com/#organization"
+   "about": [
+    {
+     "@id": "https://mojo4k.com/#organization"
+    },
+    {
+     "@id": "https://mojo4k.com/#service"
+    }
+   ],
+   "inLanguage": "en-CA",
+   "description": "Mojo4K is a premium 4K IPTV service for Canada: live TV, NHL, NFL, UFC and VOD on every screen. Plans from $9/month, instant activation, free 24-hour trial.",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://mojo4k.com/images/og/hockey-canada.jpg",
+    "width": 1200,
+    "height": 630
    },
-   "inLanguage": "en-CA"
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     "h1",
+     ".hero__lede"
+    ]
+   }
   },
   {
    "@type": "FAQPage",
@@ -146,7 +171,213 @@
       "text": "IPTV technology is legal and widely used by Canadian carriers. Whether a service is legal depends on its content rights. Read our plain-language IPTV legality explainer."
      }
     }
-   ]
+   ],
+   "inLanguage": "en-CA"
+  },
+  {
+   "@type": "Service",
+   "@id": "https://mojo4k.com/#service",
+   "name": "Mojo4K IPTV",
+   "serviceType": "IPTV streaming subscription",
+   "provider": {
+    "@id": "https://mojo4k.com/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
+   },
+   "availableLanguage": [
+    "en",
+    "fr"
+   ],
+   "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://mojo4k.com/#contact",
+    "name": "24/7 WhatsApp and email support"
+   },
+   "description": "Live TV, sports, catch-up and on-demand movies and series streamed in up to 4K over any internet connection, with a free 24-hour trial and no contract.",
+   "url": "https://mojo4k.com/"
+  },
+  {
+   "@type": "Product",
+   "@id": "https://mojo4k.com/#product",
+   "name": "Mojo4K IPTV subscription",
+   "brand": {
+    "@id": "https://mojo4k.com/#organization"
+   },
+   "description": "4K IPTV subscription with live channels, sports, catch-up and VOD. Plans of 1, 3, 6 or 12 months for 1 to 5 devices.",
+   "image": "https://mojo4k.com/images/og/hockey-canada.jpg",
+   "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "9",
+    "highPrice": "225",
+    "offerCount": 20,
+    "availability": "https://schema.org/InStock",
+    "url": "https://mojo4k.com/#pricing",
+    "offers": [
+     {
+      "@type": "Offer",
+      "name": "1 Month, 1 device",
+      "price": "9",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "3 Months, 1 device",
+      "price": "29",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "6 Months, 1 device",
+      "price": "39",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Year, 1 device",
+      "price": "49",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Month, 2 devices",
+      "price": "18",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "3 Months, 2 devices",
+      "price": "50",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "6 Months, 2 devices",
+      "price": "69",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Year, 2 devices",
+      "price": "89",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Month, 3 devices",
+      "price": "27",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "3 Months, 3 devices",
+      "price": "75",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "6 Months, 3 devices",
+      "price": "105",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Year, 3 devices",
+      "price": "135",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Month, 4 devices",
+      "price": "36",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "3 Months, 4 devices",
+      "price": "99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "6 Months, 4 devices",
+      "price": "140",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Year, 4 devices",
+      "price": "180",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Month, 5 devices",
+      "price": "45",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "3 Months, 5 devices",
+      "price": "120",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "6 Months, 5 devices",
+      "price": "175",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Year, 5 devices",
+      "price": "225",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     }
+    ]
+   }
   }
  ]
 }
@@ -193,10 +424,10 @@
     <section class="hero" id="top">
       <div class="hero__frame" id="heroFrame">
         <div class="hero__media" aria-hidden="true">
-          <img class="hero__slide is-active" src="images/hockey-canada.jpg" srcset="images/hockey-canada-sm.jpg 900w, images/hockey-canada.jpg 1920w" sizes="100vw" alt="" style="object-position:center 30%" />
-          <img class="hero__slide" src="images/real-madrid-ucl.jpg" srcset="images/real-madrid-ucl-sm.jpg 900w, images/real-madrid-ucl.jpg 1920w" sizes="100vw" alt="" style="object-position:center 40%" loading="lazy" />
-          <img class="hero__slide" src="images/mclaren-f1.jpg" srcset="images/mclaren-f1-sm.jpg 900w, images/mclaren-f1.jpg 1920w" sizes="100vw" alt="" style="object-position:center 60%" loading="lazy" />
-          <img class="hero__slide" src="images/buffalo-bills.jpg" srcset="images/buffalo-bills-sm.jpg 900w, images/buffalo-bills.jpg 1920w" sizes="100vw" alt="" style="object-position:60% 25%" loading="lazy" />
+          <img class="hero__slide is-active" src="images/hockey-canada.jpg" srcset="images/hockey-canada-sm.jpg 900w, images/hockey-canada.jpg 1920w" sizes="100vw" alt="" fetchpriority="high" style="object-position:center 30%" width="1920" height="1080" />
+          <img class="hero__slide" src="images/real-madrid-ucl.jpg" srcset="images/real-madrid-ucl-sm.jpg 900w, images/real-madrid-ucl.jpg 1920w" sizes="100vw" alt="" style="object-position:center 40%" loading="lazy" decoding="async" width="1920" height="1080" />
+          <img class="hero__slide" src="images/mclaren-f1.jpg" srcset="images/mclaren-f1-sm.jpg 900w, images/mclaren-f1.jpg 1920w" sizes="100vw" alt="" style="object-position:center 60%" loading="lazy" decoding="async" width="1920" height="1080" />
+          <img class="hero__slide" src="images/buffalo-bills.jpg" srcset="images/buffalo-bills-sm.jpg 900w, images/buffalo-bills.jpg 1920w" sizes="100vw" alt="" style="object-position:60% 25%" loading="lazy" decoding="async" width="1920" height="1080" />
         </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__content">
@@ -283,52 +514,52 @@
         </div>
         <div class="categories">
           <a class="category reveal tile--tall" href="/iptv-sports/">
-            <img src="images/hockey-canada-sm.jpg" srcset="images/hockey-canada-sm.jpg 900w, images/hockey-canada.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 30%" />
+            <img src="images/hockey-canada-sm.jpg" srcset="images/hockey-canada-sm.jpg 900w, images/hockey-canada.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:center 30%" width="900" height="506" />
             <span class="category__label">Hockey</span>
             <span class="category__meta">International &amp; Olympic ice hockey</span>
           </a>
           <a class="category reveal " href="/iptv-sports/">
-            <img src="images/real-madrid-ucl-sm.jpg" srcset="images/real-madrid-ucl-sm.jpg 900w, images/real-madrid-ucl.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 40%" />
+            <img src="images/real-madrid-ucl-sm.jpg" srcset="images/real-madrid-ucl-sm.jpg 900w, images/real-madrid-ucl.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:center 40%" width="900" height="506" />
             <span class="category__label">Soccer</span>
             <span class="category__meta">Champions League &amp; top European leagues</span>
           </a>
           <a class="category reveal " href="/iptv-sports/">
-            <img src="images/ufc-ringside-sm.jpg" srcset="images/ufc-ringside-sm.jpg 900w, images/ufc-ringside.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:80% center" />
+            <img src="images/ufc-ringside-sm.jpg" srcset="images/ufc-ringside-sm.jpg 900w, images/ufc-ringside.jpg 1280w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:80% center" width="900" height="589" />
             <span class="category__label">MMA &amp; Boxing</span>
             <span class="category__meta">Every fight night, ringside</span>
           </a>
           <a class="category reveal tile--wide" href="/iptv-sports/">
-            <img src="images/mclaren-f1-sm.jpg" srcset="images/mclaren-f1-sm.jpg 900w, images/mclaren-f1.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 60%" />
+            <img src="images/mclaren-f1-sm.jpg" srcset="images/mclaren-f1-sm.jpg 900w, images/mclaren-f1.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:center 60%" width="900" height="506" />
             <span class="category__label">Formula 1</span>
             <span class="category__meta">Every race, qualifying &amp; practice</span>
           </a>
           <a class="category reveal " href="/iptv-sports/">
-            <img src="images/buffalo-bills-sm.jpg" srcset="images/buffalo-bills-sm.jpg 900w, images/buffalo-bills.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:60% 25%" />
+            <img src="images/buffalo-bills-sm.jpg" srcset="images/buffalo-bills-sm.jpg 900w, images/buffalo-bills.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:60% 25%" width="900" height="506" />
             <span class="category__label">American Football</span>
             <span class="category__meta">Every game, every Sunday</span>
           </a>
           <a class="category reveal " href="/iptv-sports/">
-            <img src="images/brooklyn-nets-sm.jpg" srcset="images/brooklyn-nets-sm.jpg 900w, images/brooklyn-nets.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center" />
+            <img src="images/brooklyn-nets-sm.jpg" srcset="images/brooklyn-nets-sm.jpg 900w, images/brooklyn-nets.jpg 1200w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:center" width="900" height="506" />
             <span class="category__label">Basketball</span>
             <span class="category__meta">Regular season to the finals</span>
           </a>
           <a class="category reveal " href="/iptv-sports/">
-            <img src="images/nhl-composite-sm.jpg" srcset="images/nhl-composite-sm.jpg 900w, images/nhl-composite.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 30%" />
+            <img src="images/nhl-composite-sm.jpg" srcset="images/nhl-composite-sm.jpg 900w, images/nhl-composite.jpg 1440w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:center 30%" width="900" height="506" />
             <span class="category__label">NHL</span>
             <span class="category__meta">Every team, every night</span>
           </a>
           <a class="category reveal " href="/4k-iptv/">
-            <img src="images/scarface-sm.jpg" srcset="images/scarface-sm.jpg 900w, images/scarface.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 30%" />
+            <img src="images/scarface-sm.jpg" srcset="images/scarface-sm.jpg 900w, images/scarface.jpg 1300w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:center 30%" width="900" height="602" />
             <span class="category__label">Movies</span>
             <span class="category__meta">New releases &amp; timeless classics</span>
           </a>
           <a class="category reveal " href="#pricing">
-            <img src="images/yellowstone-sm.jpg" srcset="images/yellowstone-sm.jpg 900w, images/yellowstone.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 35%" />
+            <img src="images/yellowstone-sm.jpg" srcset="images/yellowstone-sm.jpg 900w, images/yellowstone.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:center 35%" width="900" height="506" />
             <span class="category__label">TV Series</span>
             <span class="category__meta">Full seasons, binge-ready</span>
           </a>
           <a class="category reveal " href="#pricing">
-            <img src="images/family-feud-sm.jpg" srcset="images/family-feud-sm.jpg 900w, images/family-feud.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" style="object-position:center 30%" />
+            <img src="images/family-feud-sm.jpg" srcset="images/family-feud-sm.jpg 900w, images/family-feud.jpg 1920w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" decoding="async" style="object-position:center 30%" width="900" height="506" />
             <span class="category__label">Game Shows</span>
             <span class="category__meta">Entertainment for the whole family</span>
           </a>
@@ -512,7 +743,7 @@
             </ul>
           </article>
         </div>
-        <p class="plans__note">Prices in USD. One-time payment per period, no contracts, no hidden fees. <a href="/iptv-subscription/" style="text-decoration:underline">Full plan details</a> · <a href="/iptv-free-trial/" style="text-decoration:underline">Free 24h trial</a></p>
+        <p class="plans__note">Prices in USD. One-time payment per period, PayPal accepted, no contracts, no hidden fees. Login by email in 5 to 15 minutes and 24/7 WhatsApp and email support in English and French. <a href="/iptv-subscription/" style="text-decoration:underline">Full plan details</a> · <a href="/iptv-free-trial/" style="text-decoration:underline">Free 24h trial</a></p>
       </div>
     </section>
 
@@ -569,7 +800,7 @@
           </details>
           <details class="faq__item">
             <summary>What internet speed do I need?</summary>
-            <p>We recommend at least 10 Mbps for HD, 15 Mbps for Full HD and 25 Mbps for 4K streaming. A wired connection or strong Wi-Fi gives the best results.</p>
+            <p>We recommend at least 10 Mbps for HD, 15 Mbps for Full HD and 25 Mbps for 4K streaming. A wired connection or strong Wi-Fi gives the best results. Check your real speed with the free <a class="link" href="https://performance.cira.ca/" rel="noopener" target="_blank">CIRA Internet Performance Test</a>.</p>
           </details>
           <details class="faq__item">
             <summary>How quickly is my account activated?</summary>
@@ -593,7 +824,7 @@
           </details>
           <details class="faq__item">
             <summary>Is IPTV legal in Canada?</summary>
-            <p>IPTV technology is legal and widely used by Canadian carriers. Whether a service is legal depends on its content rights. Read our plain-language <a class="link" href="/is-iptv-legal-canada/">IPTV legality explainer</a>.</p>
+            <p>IPTV technology is legal and widely used by Canadian carriers. Whether a service is legal depends on its content rights. Read our plain-language <a class="link" href="/is-iptv-legal-canada/">IPTV legality explainer</a>. The law itself is the <a class="link" href="https://laws-lois.justice.gc.ca/eng/acts/C-42/" rel="noopener" target="_blank">Copyright Act</a>, and broadcasting is regulated by the <a class="link" href="https://crtc.gc.ca/eng/home-accueil.htm" rel="noopener" target="_blank">CRTC</a>.</p>
           </details>
         </div>
       </div>
@@ -603,7 +834,7 @@
     <section class="section cta" id="contact">
       <div class="wrap">
         <div class="cta__panel">
-          <img class="cta__bg" src="images/nhl-composite.jpg" alt="" loading="lazy" />
+          <img class="cta__bg" src="images/nhl-composite.jpg" alt="" loading="lazy" decoding="async" width="1440" height="810" />
           <div class="cta__copy">
             <p class="eyebrow eyebrow--light">Get started</p>
             <h2 class="headline headline--light">Ready to upgrade your TV?</h2>
@@ -665,7 +896,7 @@
         </a>
         <p>Premium IPTV streaming in 4K for Canada. Every channel, every screen.</p>
       </div>
-      <div class="footer__cols footer__cols--wide"><div><h4>Service</h4><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-providers/">IPTV providers</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-cost/">IPTV cost</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/premium-iptv/">Premium IPTV</a><a href="/iptv-sports/">IPTV for sports</a><a href="/iptv-vod/">Movies &amp; series (VOD)</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-near-me/">IPTV near me</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h4>Devices</h4><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-box/">Formuler boxes</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-box-brands/">BuzzTV, Dreamlink &amp; TVIP</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-hisense-tv/">Hisense TV (VIDAA)</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-chromecast/">Chromecast &amp; Google TV</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h4>Apps</h4><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/smarters-player-lite/">Smarters Player Lite</a><a href="/implayer/">IMPlayer</a><a href="/iplaytv-iptvx/">iPlayTV &amp; IPTVX</a><a href="/smart-tv-iptv-players/">Smart TV IPTV players</a><a href="/android-iptv-players/">Android IPTV players</a><a href="/mytvonline/">MyTVOnline</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h4>Guides</h4><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-checker/">IPTV checker</a><a href="/iptv-server/">IPTV server</a><a href="/iptv-reviews/">IPTV reviews</a><a href="/iptv-alternatives/">IPTV alternatives</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a></div><div><h4>Français</h4><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a><a href="/fr/meilleur-iptv/">Meilleur IPTV (FR)</a><a href="/fr/abonnement-iptv/">Abonnement IPTV (FR)</a><a href="/fr/lecteur-iptv/">Lecteur IPTV (FR)</a><a href="/fr/liste-m3u-iptv/">Liste M3U IPTV (FR)</a><a href="/fr/iptv-ne-fonctionne-plus/">IPTV ne fonctionne plus (FR)</a><a href="/fr/iptv-legal/">IPTV légal? (FR)</a></div></div>
+      <div class="footer__cols footer__cols--wide"><div><h3>Service</h3><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-providers/">IPTV providers</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-cost/">IPTV cost</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/premium-iptv/">Premium IPTV</a><a href="/iptv-sports/">IPTV for sports</a><a href="/iptv-vod/">Movies &amp; series (VOD)</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-near-me/">IPTV near me</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h3>Devices</h3><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-box/">Formuler boxes</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-box-brands/">BuzzTV, Dreamlink &amp; TVIP</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-hisense-tv/">Hisense TV (VIDAA)</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-chromecast/">Chromecast &amp; Google TV</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h3>Apps</h3><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/smarters-player-lite/">Smarters Player Lite</a><a href="/implayer/">IMPlayer</a><a href="/iplaytv-iptvx/">iPlayTV &amp; IPTVX</a><a href="/smart-tv-iptv-players/">Smart TV IPTV players</a><a href="/android-iptv-players/">Android IPTV players</a><a href="/mytvonline/">MyTVOnline</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h3>Guides</h3><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-checker/">IPTV checker</a><a href="/iptv-server/">IPTV server</a><a href="/iptv-reviews/">IPTV reviews</a><a href="/iptv-alternatives/">IPTV alternatives</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a></div><div><h3>Français</h3><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a><a href="/fr/meilleur-iptv/">Meilleur IPTV (FR)</a><a href="/fr/abonnement-iptv/">Abonnement IPTV (FR)</a><a href="/fr/lecteur-iptv/">Lecteur IPTV (FR)</a><a href="/fr/liste-m3u-iptv/">Liste M3U IPTV (FR)</a><a href="/fr/iptv-ne-fonctionne-plus/">IPTV ne fonctionne plus (FR)</a><a href="/fr/iptv-legal/">IPTV légal? (FR)</a></div></div>
       <p class="footer__word" aria-hidden="true">Mojo4K</p>
       <div class="footer__base">
         <span>© <span id="year">2026</span> Mojo4K. All rights reserved.</span>

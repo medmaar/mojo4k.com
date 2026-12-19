@@ -407,7 +407,7 @@ BOOST = {
  app=dict(name="IMPlayer", os="Android TV, Fire OS, iOS, tvOS", free=True),
  kw=["implayer", "implayer premium", "implayer tv", "implayer iptv", "implayer apple tv"],
  body_add="""
-<h2>IMPlayer free vs Premium</h2>
+<h2>One app for Android TV and Apple TV</h2>
 <p>IMPlayer is free to use with basic features; Premium unlocks extras such as multiple playlists, multi-view and cloud sync across devices. Check the app for the current offer. Its biggest advantage is that it runs on both Android TV and Apple TV, so households with mixed devices get the same interface everywhere. Compare with [[iplaytv-iptvx|iPlayTV and IPTVX]] on Apple and [[tivimate|TiviMate]] on Android.</p>
 """,
  faqs_add=[("What does IMPlayer Premium add?", "Premium features such as multiple playlists, multi-view and sync across devices. Check the app for the current list and price.")],
@@ -445,10 +445,10 @@ BOOST = {
 "flix-iptv": dict(
  kw=["flix iptv", "flixiptv", "flix ip tv", "flix iptv player", "flixtv iptv"],
  body_add="""
-<h2>Flix IPTV vs other smart TV players</h2>
+<h2>Flix IPTV alternatives</h2>
 <p>Flix IPTV is known for customisable themes and a good EPG. If its activation fee or interface doesn't suit you, IBO Player Pro, SET IPTV and Duplecast work the same way; see [[smart-tv-iptv-players|smart TV IPTV players compared]].</p>
 """,
- faqs_add=[("Is Flix IPTV free?", "It has a trial period, then a small one-time or yearly activation fee to the developer. Channels come from your IPTV subscription.")],
+ faqs_add=[("Can I move my Flix IPTV activation to a new TV?", "Activation is tied to the TV's MAC address, so a new TV normally needs a new activation from the developer. Your Mojo4K login works on the new TV straight away.")],
  related_add=["smart-tv-iptv-players"],
 ),
 "vlc-iptv": dict(

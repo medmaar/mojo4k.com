@@ -21,18 +21,19 @@
   <meta name="twitter:title" content="NBA on IPTV: Raptors &amp; Every Game, Season to Finals" />
   <meta name="twitter:description" content="Watch the NBA on IPTV in Canada: Raptors games, national broadcasts, playoffs and Finals, game times by time zone, catch-up and multi-game tips." />
   <meta name="twitter:image" content="https://mojo4k.com/images/og/brooklyn-nets.jpg" />
+  <meta name="twitter:image:alt" content="NBA on IPTV: the Raptors and every game, season to Finals" />
   <meta name="theme-color" content="#1D1D1D" />
   <link rel="icon" href="/images/logo-icon.png" type="image/png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" as="image" href="/images/brooklyn-nets-sm.jpg" />
+  <link rel="preload" as="image" href="/images/brooklyn-nets-sm.jpg" imagesrcset="/images/brooklyn-nets-sm.jpg 900w, /images/brooklyn-nets.jpg 1200w" imagesizes="100vw" fetchpriority="high" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "Article",
+   "@type": "WebPage",
    "@id": "https://mojo4k.com/iptv-nba/#page",
    "url": "https://mojo4k.com/iptv-nba/",
    "name": "NBA on IPTV: Raptors & Every Game, Season to Finals",
@@ -45,22 +46,12 @@
    "publisher": {
     "@id": "https://mojo4k.com/#organization"
    },
-   "author": {
-    "@id": "https://mojo4k.com/#organization"
-   },
-   "image": {
-    "@type": "ImageObject",
-    "url": "https://mojo4k.com/images/og/brooklyn-nets.jpg",
-    "width": 1200,
-    "height": 630
-   },
    "datePublished": "2026-12-19",
    "dateModified": "2026-12-19",
    "breadcrumb": {
     "@id": "https://mojo4k.com/iptv-nba/#breadcrumb"
    },
    "mainEntityOfPage": "https://mojo4k.com/iptv-nba/",
-   "wordCount": 221,
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -68,7 +59,7 @@
      ".answer p"
     ]
    },
-   "keywords": "iptv nba, nba iptv, nba league pass iptv, raptors iptv, iptv espn, basketball iptv",
+   "keywords": "nba on iptv, iptv nba, nba iptv, nba league pass iptv, raptors iptv, iptv espn, basketball iptv",
    "about": [
     {
      "@type": "Thing",
@@ -77,6 +68,9 @@
     {
      "@type": "Thing",
      "name": "Toronto Raptors"
+    },
+    {
+     "@id": "https://mojo4k.com/iptv-nba/#service"
     }
    ],
    "hasPart": [
@@ -99,8 +93,34 @@
      "@type": "WebPageElement",
      "name": "Smooth playoff streaming",
      "url": "https://mojo4k.com/iptv-nba/#smooth-playoff-streaming"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Canadian channels that carry the NBA",
+     "url": "https://mojo4k.com/iptv-nba/#canadian-channels-that-carry-the-nba"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Catch-up for late west-coast games",
+     "url": "https://mojo4k.com/iptv-nba/#catch-up-for-late-west-coast-games"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "How much internet speed NBA streaming needs",
+     "url": "https://mojo4k.com/iptv-nba/#how-much-internet-speed-nba-streaming-needs"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Sources and further reading",
+     "url": "https://mojo4k.com/iptv-nba/#sources"
     }
-   ]
+   ],
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://mojo4k.com/images/og/brooklyn-nets.jpg",
+    "width": 1200,
+    "height": 630
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -201,6 +221,22 @@
       "@type": "Answer",
       "text": "Selected national broadcasts are produced in 4K; most games stream in Full HD."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "What channel are Raptors games on with IPTV?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Raptors games usually air on TSN or Sportsnet in Canada, and on ESPN, TNT or ABC for national US broadcasts. Search \"Raptors\" in your EPG to find the right channel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I watch NBA games after they finish?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Catch-up TV lets you replay recent games from the guide, which is ideal for late west-coast tip-offs."
+     }
     }
    ]
   },
@@ -231,6 +267,83 @@
      "text": "Use the FHD feed if 4K stutters at peak time."
     }
    ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://mojo4k.com/iptv-nba/#service",
+   "name": "Mojo4K IPTV",
+   "serviceType": "IPTV streaming subscription",
+   "provider": {
+    "@id": "https://mojo4k.com/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
+   },
+   "availableLanguage": [
+    "en",
+    "fr"
+   ],
+   "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://mojo4k.com/#contact",
+    "name": "24/7 WhatsApp and email support"
+   },
+   "description": "Live TV, sports, catch-up and on-demand movies and series streamed in up to 4K over any internet connection, with a free 24-hour trial and no contract.",
+   "url": "https://mojo4k.com/iptv-nba/"
+  },
+  {
+   "@type": "Product",
+   "@id": "https://mojo4k.com/iptv-nba/#product",
+   "name": "Mojo4K IPTV subscription",
+   "brand": {
+    "@id": "https://mojo4k.com/#organization"
+   },
+   "description": "4K IPTV subscription with live channels, sports, catch-up and VOD. Plans for 1 to 5 devices; prices shown are for 1 device.",
+   "image": "https://mojo4k.com/images/og/brooklyn-nets.jpg",
+   "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "9",
+    "highPrice": "49",
+    "offerCount": 4,
+    "availability": "https://schema.org/InStock",
+    "url": "https://mojo4k.com/#pricing",
+    "offers": [
+     {
+      "@type": "Offer",
+      "name": "1 Month",
+      "price": "9",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "3 Months",
+      "price": "29",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "6 Months",
+      "price": "39",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     },
+     {
+      "@type": "Offer",
+      "name": "1 Year",
+      "price": "49",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://mojo4k.com/#pricing"
+     }
+    ]
+   }
   }
  ]
 }
@@ -264,7 +377,7 @@
         <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><a href="/iptv-sports/">IPTV for sports</a></li><li aria-current="page">NBA IPTV</li></ol>
         <p class="eyebrow eyebrow--light">NBA IPTV</p>
         <h1>NBA on IPTV: the Raptors and every game, season to Finals</h1>
-        <p class="page-hero__lede">Between national broadcasts, regional channels and blackouts, following the NBA in Canada can mean juggling several subscriptions. IPTV puts the games in one guide.</p>
+        <p class="page-hero__lede">Watching the NBA on IPTV ends the juggling: between national broadcasts, regional channels and blackouts, following basketball in Canada can mean several subscriptions. IPTV puts every game in one guide.</p>
         <div class="page-hero__actions">
           <a class="button-link button-link--light" href="/iptv-free-trial/">Start free trial</a>
           <a class="button-link button-link--ghost" href="/#pricing">See plans</a>
@@ -273,11 +386,12 @@
         
       </div>
       <div class="answer"><span class="answer__tag">Quick answer</span><p>Mojo4K includes NBA packages in every plan: Toronto Raptors games, national broadcasts on networks such as TSN, Sportsnet, ESPN and TNT, plus playoff and Finals coverage. Games stream in Full HD, with 4K on supported broadcasts, and catch-up helps with late west-coast tip-offs.</p></div>
+      <ul class="trust" aria-label="Why viewers trust Mojo4K"><li>Free 24-hour trial, no card needed</li><li>No contract, cancel anytime</li><li>Login by email in 5 to 15 minutes</li><li>24/7 support by WhatsApp and email, in English and French</li><li>One-time USD payment, PayPal accepted</li></ul>
     </section>
 
     <section class="section">
       <div class="wrap article">
-        <nav class="toc" aria-label="Table of contents"><p>On this page</p><ol><li><a href="#what-nba-coverage-is-included">What NBA coverage is included</a></li><li><a href="#tip-off-times-in-canada">Tip-off times in Canada</a></li><li><a href="#following-several-games-at-once">Following several games at once</a></li><li><a href="#smooth-playoff-streaming">Smooth playoff streaming</a></li></ol></nav>
+        <nav class="toc" aria-label="Table of contents"><p>On this page</p><ol><li><a href="#what-nba-coverage-is-included">What NBA coverage is included</a></li><li><a href="#tip-off-times-in-canada">Tip-off times in Canada</a></li><li><a href="#following-several-games-at-once">Following several games at once</a></li><li><a href="#smooth-playoff-streaming">Smooth playoff streaming</a></li><li><a href="#canadian-channels-that-carry-the-nba">Canadian channels that carry the NBA</a></li><li><a href="#catch-up-for-late-west-coast-games">Catch-up for late west-coast games</a></li><li><a href="#how-much-internet-speed-nba-streaming-needs">How much internet speed NBA streaming needs</a></li><li><a href="#sources">Sources and further reading</a></li></ol></nav>
         <article class="prose">
 
 <h2 id="what-nba-coverage-is-included">What NBA coverage is included</h2>
@@ -298,6 +412,7 @@
 <tr><td>West-coast late game</td><td>10:00 to 10:30 p.m.</td><td>7:00 to 7:30 p.m.</td></tr>
 </tbody></table></div>
 
+<p class="note note--accent"><b>Test it before you pay</b>Mojo4K includes a free 24-hour trial on your own device. <a href="/iptv-free-trial/">Request your trial</a> or <a href="/#pricing">compare plans</a>.</p>
 <h2 id="following-several-games-at-once">Following several games at once</h2>
 <p>On busy nights there can be 10 or more games. TiviMate Premium's multi-view lets you watch several channels on one screen on Android TV and Fire TV. IMPlayer offers similar features on Apple TV. See <a href="/tivimate/">TiviMate</a> and <a href="/implayer/">IMPlayer</a>.</p>
 
@@ -311,6 +426,24 @@
 <p>More in <a href="/iptv-buffering-fix/">IPTV buffering fixes</a> and <a href="/iptv-sports/">the IPTV sports guide</a>.</p>
 <div class="mini-plans"><a class="mini-plan" href="/#pricing"><b>1 Month</b><strong>$9</strong><span>/ month</span></a><a class="mini-plan" href="/#pricing"><b>3 Months</b><strong>$29</strong><span>/ 3 months</span></a><a class="mini-plan" href="/#pricing"><b>6 Months</b><strong>$39</strong><span>/ 6 months</span></a><a class="mini-plan mini-plan--best" href="/#pricing"><b>1 Year</b><strong>$49</strong><span>/ year · + IBO Player Pro</span></a></div><p class="meta" style="max-width:none;font-size:.88rem">Prices in USD for 1 device. Up to 5 devices available. One-time payment, no contract.</p>
 
+<h2 id="canadian-channels-that-carry-the-nba">Canadian channels that carry the NBA</h2>
+<p>In Canada, NBA rights are split between a few networks. Raptors games are usually on TSN or Sportsnet, national US games air on ESPN, TNT or ABC, and out-of-market games come through NBA packages. With IPTV you don't need to know who holds which game: search the team name in the EPG, or open the sports category and sort by start time. Our <a href="/iptv-sports/">sports IPTV guide</a> lists the main Canadian and US sports channels in the line-up.</p>
+<h2 id="catch-up-for-late-west-coast-games">Catch-up for late west-coast games</h2>
+<p>A Lakers or Warriors game that tips off at 10:30 p.m. Eastern finishes after 1 a.m. Catch-up TV records the channel on the server side, so you can start the game the next morning from the guide without a DVR. Avoid social media until you've watched, and use a player that remembers where you stopped, such as <a href="/tivimate/">TiviMate</a> or <a href="/implayer/">IMPlayer</a>.</p>
+<h2 id="how-much-internet-speed-nba-streaming-needs">How much internet speed NBA streaming needs</h2>
+<div class="table-wrap"><table class="table">
+<thead><tr><th>Quality</th><th>Minimum speed per screen</th><th>Tip</th></tr></thead>
+<tbody>
+<tr><td>HD (720p)</td><td>10 Mbps</td><td>Fine for phones and tablets</td></tr>
+<tr><td>Full HD (1080p)</td><td>15 Mbps</td><td>Most NBA broadcasts</td></tr>
+<tr><td>4K</td><td>25 Mbps</td><td>Selected national games only</td></tr>
+</tbody></table></div>
+<p>Watching two games on two TVs doubles the requirement, so a 50 Mbps plan is comfortable for a basketball household. If the picture drops at tip-off, follow our <a href="/iptv-buffering-fix/">buffering checklist</a>, and if you are still choosing a service, start with the <a href="/iptv-free-trial/">free 24-hour trial</a> on a game night.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<p>Official and independent references we used or recommend for this guide:</p>
+<ul class="sources"><li><a href="https://www.nba.com/" rel="noopener" target="_blank">NBA (official site)</a></li><li><a href="https://www.nba.com/raptors/" rel="noopener" target="_blank">Toronto Raptors (official site)</a></li><li><a href="https://performance.cira.ca/" rel="noopener" target="_blank">CIRA Internet Performance Test (free Canadian speed test)</a></li></ul>
+
         </article>
       </div>
     </section>
@@ -322,7 +455,7 @@
           <h2 class="headline">Questions, answered</h2>
           <p class="meta">More answers in the <a class="link" href="/iptv-faq/">IPTV FAQ</a>.</p>
         </div>
-        <div class="faq__list"><details class="faq__item"><summary>Can I watch Raptors games on IPTV?</summary><p>Yes. Raptors games are included in Mojo4K's sports line-up, along with national broadcasts and playoff coverage.</p></details><details class="faq__item"><summary>Do I need NBA League Pass with IPTV?</summary><p>Mojo4K includes NBA packages in every plan, so you don't need a separate subscription to watch on IPTV.</p></details><details class="faq__item"><summary>Can I watch two NBA games at once?</summary><p>Yes, with TiviMate Premium multi-view on one screen, or on two devices if your plan covers two connections.</p></details><details class="faq__item"><summary>Is the NBA available in 4K?</summary><p>Selected national broadcasts are produced in 4K; most games stream in Full HD.</p></details></div>
+        <div class="faq__list"><details class="faq__item"><summary>Can I watch Raptors games on IPTV?</summary><p>Yes. Raptors games are included in Mojo4K's sports line-up, along with national broadcasts and playoff coverage.</p></details><details class="faq__item"><summary>Do I need NBA League Pass with IPTV?</summary><p>Mojo4K includes NBA packages in every plan, so you don't need a separate subscription to watch on IPTV.</p></details><details class="faq__item"><summary>Can I watch two NBA games at once?</summary><p>Yes, with TiviMate Premium multi-view on one screen, or on two devices if your plan covers two connections.</p></details><details class="faq__item"><summary>Is the NBA available in 4K?</summary><p>Selected national broadcasts are produced in 4K; most games stream in Full HD.</p></details><details class="faq__item"><summary>What channel are Raptors games on with IPTV?</summary><p>Raptors games usually air on TSN or Sportsnet in Canada, and on ESPN, TNT or ABC for national US broadcasts. Search "Raptors" in your EPG to find the right channel.</p></details><details class="faq__item"><summary>Can I watch NBA games after they finish?</summary><p>Yes. Catch-up TV lets you replay recent games from the guide, which is ideal for late west-coast tip-offs.</p></details></div>
       </div>
     </section>
     <section class="section band">
@@ -331,7 +464,7 @@
           <p class="eyebrow">Keep reading</p>
           <h2 class="headline">Related guides</h2>
         </div>
-        <div class="related"><a class="card related__card" href="/iptv-sports/"><small>Sports</small><span class="title-lg">IPTV for sports</span><p>NHL, NFL, NBA, UFC, F1 and soccer: what makes sports IPTV smooth.</p></a><a class="card related__card" href="/tivimate/"><small>App</small><span class="title-lg">TiviMate</span><p>Install TiviMate on Firestick or Android TV and get the most from Premium.</p></a><a class="card related__card" href="/iptv-ufc/"><small>Sports</small><span class="title-lg">UFC &amp; boxing IPTV</span><p>Watch UFC, boxing and PPV fight nights on IPTV without buffering.</p></a><a class="card related__card" href="/iptv-soccer/"><small>Sports</small><span class="title-lg">Soccer IPTV</span><p>Watch every major soccer league in Canada, with catch-up for early kick-offs.</p></a><a class="card related__card" href="/4k-iptv/"><small>Quality</small><span class="title-lg">4K IPTV</span><p>What you need for real 4K IPTV and how to check a stream is genuine Ultra HD.</p></a><a class="card related__card" href="/iptv-buffering-fix/"><small>Troubleshooting</small><span class="title-lg">Fix IPTV buffering</span><p>Twelve fixes for IPTV buffering, freezing and channels that won&#x27;t play.</p></a><a class="card related__card" href="/iptv-free-trial/"><small>Free trial</small><span class="title-lg">Free IPTV trial</span><p>How to get a free 24-hour IPTV trial and test it properly before you buy.</p></a><a class="card related__card" href="/iptv-subscription/"><small>Pricing</small><span class="title-lg">Plans &amp; prices</span><p>Every Mojo4K plan and price for 1 to 5 devices, and what&#x27;s included.</p></a></div>
+        <div class="related"><a class="card related__card" href="/iptv-sports/"><small>Sports</small><span class="title-lg">IPTV for sports</span><p>NHL, NFL, NBA, UFC, F1 and soccer: what makes sports IPTV smooth.</p></a><a class="card related__card" href="/tivimate/"><small>App</small><span class="title-lg">TiviMate</span><p>Install TiviMate on Firestick or Android TV and get the most from Premium.</p></a><a class="card related__card" href="/iptv-ufc/"><small>Sports</small><span class="title-lg">UFC &amp; boxing IPTV</span><p>Watch UFC, boxing and PPV fight nights on IPTV without buffering.</p></a><a class="card related__card" href="/iptv-soccer/"><small>Sports</small><span class="title-lg">Soccer IPTV</span><p>Watch every major soccer league in Canada, with catch-up for early kick-offs.</p></a><a class="card related__card" href="/4k-iptv/"><small>Quality</small><span class="title-lg">4K IPTV</span><p>What you need for real 4K IPTV and how to check a stream is genuine Ultra HD.</p></a><a class="card related__card" href="/iptv-buffering-fix/"><small>Troubleshooting</small><span class="title-lg">Fix IPTV buffering</span><p>Twelve fixes for IPTV buffering, freezing and channels that won&#x27;t play.</p></a><a class="card related__card" href="/iptv-free-trial/"><small>Free trial</small><span class="title-lg">Free IPTV trial</span><p>How to get a free 24-hour IPTV trial and test it properly before you buy.</p></a><a class="card related__card" href="/iptv-subscription/"><small>Pricing</small><span class="title-lg">Plans &amp; prices</span><p>Every Mojo4K plan and price for 1 to 5 devices, and what&#x27;s included.</p></a><a class="card related__card" href="/iptv-canada/"><small>Pillar</small><span class="title-lg">IPTV Canada</span><p>The complete guide to IPTV for Canadian households: cost, speed, devices and setup.</p></a></div>
       </div>
     </section>
     <section class="section cta" id="contact">
@@ -342,6 +475,7 @@
             <p class="eyebrow eyebrow--light">Get started</p>
             <h2 class="headline headline--light">Try Mojo4K free for 24 hours</h2>
             <p>Test every channel, the TV guide and 4K picture quality on your own device before you pay. No card, no contract.</p>
+            <p class="cta__trust">24/7 support · Activation in 5 to 15 min · No contract</p>
           </div>
           <div class="cta-simple">
             <div class="hero__actions">
@@ -362,7 +496,7 @@
         </a>
         <p>Premium IPTV streaming in 4K for Canada. Every channel, every screen.</p>
       </div>
-      <div class="footer__cols footer__cols--wide"><div><h4>Service</h4><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-providers/">IPTV providers</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-cost/">IPTV cost</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/premium-iptv/">Premium IPTV</a><a href="/iptv-sports/">IPTV for sports</a><a href="/iptv-vod/">Movies &amp; series (VOD)</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-near-me/">IPTV near me</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h4>Devices</h4><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-box/">Formuler boxes</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-box-brands/">BuzzTV, Dreamlink &amp; TVIP</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-hisense-tv/">Hisense TV (VIDAA)</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-chromecast/">Chromecast &amp; Google TV</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h4>Apps</h4><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/smarters-player-lite/">Smarters Player Lite</a><a href="/implayer/">IMPlayer</a><a href="/iplaytv-iptvx/">iPlayTV &amp; IPTVX</a><a href="/smart-tv-iptv-players/">Smart TV IPTV players</a><a href="/android-iptv-players/">Android IPTV players</a><a href="/mytvonline/">MyTVOnline</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h4>Guides</h4><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-checker/">IPTV checker</a><a href="/iptv-server/">IPTV server</a><a href="/iptv-reviews/">IPTV reviews</a><a href="/iptv-alternatives/">IPTV alternatives</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a></div><div><h4>Français</h4><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a><a href="/fr/meilleur-iptv/">Meilleur IPTV (FR)</a><a href="/fr/abonnement-iptv/">Abonnement IPTV (FR)</a><a href="/fr/lecteur-iptv/">Lecteur IPTV (FR)</a><a href="/fr/liste-m3u-iptv/">Liste M3U IPTV (FR)</a><a href="/fr/iptv-ne-fonctionne-plus/">IPTV ne fonctionne plus (FR)</a><a href="/fr/iptv-legal/">IPTV légal? (FR)</a></div></div>
+      <div class="footer__cols footer__cols--wide"><div><h3>Service</h3><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-providers/">IPTV providers</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-cost/">IPTV cost</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/premium-iptv/">Premium IPTV</a><a href="/iptv-sports/">IPTV for sports</a><a href="/iptv-vod/">Movies &amp; series (VOD)</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-near-me/">IPTV near me</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h3>Devices</h3><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-box/">Formuler boxes</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-box-brands/">BuzzTV, Dreamlink &amp; TVIP</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-hisense-tv/">Hisense TV (VIDAA)</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-chromecast/">Chromecast &amp; Google TV</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h3>Apps</h3><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/smarters-player-lite/">Smarters Player Lite</a><a href="/implayer/">IMPlayer</a><a href="/iplaytv-iptvx/">iPlayTV &amp; IPTVX</a><a href="/smart-tv-iptv-players/">Smart TV IPTV players</a><a href="/android-iptv-players/">Android IPTV players</a><a href="/mytvonline/">MyTVOnline</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h3>Guides</h3><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-checker/">IPTV checker</a><a href="/iptv-server/">IPTV server</a><a href="/iptv-reviews/">IPTV reviews</a><a href="/iptv-alternatives/">IPTV alternatives</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a></div><div><h3>Français</h3><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a><a href="/fr/meilleur-iptv/">Meilleur IPTV (FR)</a><a href="/fr/abonnement-iptv/">Abonnement IPTV (FR)</a><a href="/fr/lecteur-iptv/">Lecteur IPTV (FR)</a><a href="/fr/liste-m3u-iptv/">Liste M3U IPTV (FR)</a><a href="/fr/iptv-ne-fonctionne-plus/">IPTV ne fonctionne plus (FR)</a><a href="/fr/iptv-legal/">IPTV légal? (FR)</a></div></div>
       <p class="footer__word" aria-hidden="true">Mojo4K</p>
       <div class="footer__base">
         <span>© <span id="year">2026</span> Mojo4K. All rights reserved.</span>

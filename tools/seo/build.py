@@ -16,6 +16,7 @@ from content_info import PAGES as P4
 from content_new import PAGES as P5
 from content_fr import PAGES as P6
 from content_boost import BOOST
+from content_audit import AUDIT, SOURCES, SOURCES_DEFAULT
 
 SITE = "https://mojo4k.com"
 UPDATED = "2026-12-19"
@@ -35,6 +36,21 @@ for _slug, _b in BOOST.items():
     if "related_add" in _b: _p["related"] = list(_p["related"]) + [r for r in _b["related_add"] if r not in _p["related"]]
     if "children_add" in _b: _p["children"] = list(_p.get("children", [])) + _b["children_add"]
     if "kw" in _b: _p["kw"] = list(_p.get("kw", [])) + _b["kw"]
+# Dec 2026 audit pass: rewritten ledes/metas, depth sections, outbound sources, primary keyword first
+for _slug, _a in AUDIT.items():
+    if _slug not in BY: raise SystemExit(f"audit for unknown page: {_slug}")
+    _p = BY[_slug]
+    for _k in ("title", "desc", "h1", "lede", "answer", "card", "sources", "schema"):
+        if _k in _a: _p[_k] = _a[_k]
+    if "body_add" in _a: _p["body"] = _p["body"].rstrip() + "\n" + _a["body_add"]
+    if "faqs_add" in _a: _p["faqs"] = list(_p["faqs"]) + _a["faqs_add"]
+    if "related_add" in _a: _p["related"] = list(_p["related"]) + [r for r in _a["related_add"] if r not in _p["related"]]
+    if "pk" in _a: _p["kw"] = [_a["pk"]] + [k for k in _p.get("kw", []) if k != _a["pk"]]
+# drop repeated FAQ questions (base + boost) so the FAQPage has unique questions
+for _p in PAGES:
+    _seen = set(); _p["faqs"] = [qa for qa in _p["faqs"] if not (qa[0].lower() in _seen or _seen.add(qa[0].lower()))]
+# clusters that sell the service: WebPage + Service schema instead of Article
+COMMERCIAL = {"Pillar", "Buyer's guide", "Pricing", "Free trial", "Sports", "Quality", "Service", "Edmonton", "Local", "Québec"}
 
 from PIL import Image as _Im
 def _size(name):
@@ -89,8 +105,25 @@ def cta_inline(lang):
         return '<p class="note note--accent"><b>Testez avant de payer</b>Mojo4K offre un essai gratuit de 24 heures sur votre propre appareil. <a href="/iptv-free-trial/">Demandez votre essai</a> ou <a href="/#pricing">comparez les forfaits</a>.</p>'
     return '<p class="note note--accent"><b>Test it before you pay</b>Mojo4K includes a free 24-hour trial on your own device. <a href="/iptv-free-trial/">Request your trial</a> or <a href="/#pricing">compare plans</a>.</p>'
 
+def sources_html(p):
+    lang = p.get("lang", "en")
+    src = p.get("sources") or SOURCES.get(p.get("cluster"), SOURCES_DEFAULT)
+    if lang == "fr" and "sources" not in p: src = SOURCES["fr"]
+    head = "Sources et lectures complémentaires" if lang == "fr" else "Sources and further reading"
+    intro = ("Références officielles et indépendantes utilisées pour ce guide :" if lang == "fr"
+             else "Official and independent references we used or recommend for this guide:")
+    items = "".join(f'<li><a href="{h}" rel="noopener" target="_blank">{esc(t)}</a></li>' for t, h in src)
+    return f'\n<h2 id="sources">{head}</h2>\n<p>{intro}</p>\n<ul class="sources">{items}</ul>\n'
+
 def render_body(p):
-    b = p["body"].replace("{{plans}}", plans_html(p.get("lang", "en"))).replace("{{cta}}", cta_inline(p.get("lang", "en")))
+    raw = p["body"]
+    # every guide gets a mid-article call to action if the author didn't place one
+    if "{{cta}}" not in raw:
+        h2s = [m.start() for m in re.finditer(r"<h2[\s>]", raw)]
+        if len(h2s) >= 3: raw = raw[:h2s[2]] + "{{cta}}\n" + raw[h2s[2]:]
+        else: raw = raw.rstrip() + "\n{{cta}}\n"
+    raw = raw.rstrip() + "\n" + sources_html(p)
+    b = raw.replace("{{plans}}", plans_html(p.get("lang", "en"))).replace("{{cta}}", cta_inline(p.get("lang", "en")))
     b = links(b, p["slug"])
     toc = []
     def h2(m):
@@ -140,7 +173,7 @@ def footer_html():
     cols = []
     for title, slugs in FOOT:
         a = "".join(f'<a href="/{x}/">{esc(BY[x]["nav"])}</a>' for x in slugs)
-        cols.append(f"<div><h4>{title}</h4>{a}</div>")
+        cols.append(f"<div><h3>{title}</h3>{a}</div>")
     return f'''  <footer class="footer">
     <div class="wrap footer__inner">
       <div class="footer__brand">
@@ -187,7 +220,7 @@ def jsonld(p, toc, body):
     lang = "fr-CA" if p.get("lang") == "fr" else "en-CA"
     bc = {"@type": "BreadcrumbList", "@id": u + "#breadcrumb", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + h} for i, (n, h) in enumerate(chain)]}
-    page_type = p.get("schema", "Article")
+    page_type = p.get("schema") or ("WebPage" if p.get("cluster") in COMMERCIAL else "Article")
     text = re.sub(r"<[^>]+>", " ", body)
     main = {"@type": page_type, "@id": u + "#page", "url": u, "name": p["title"],
             "headline": p["h1"], "description": p["desc"], "inLanguage": lang,
@@ -200,8 +233,12 @@ def jsonld(p, toc, body):
     if p.get("kw"): main["keywords"] = ", ".join(dict.fromkeys(p["kw"]))
     if p.get("about"): main["about"] = [{"@type": "Thing", "name": a} for a in p["about"]]
     if toc: main["hasPart"] = [{"@type": "WebPageElement", "name": t, "url": f"{u}#{i}"} for i, t in toc[:12]]
+    if page_type in ("CollectionPage", "WebPage"):
+        for k in ("author", "wordCount"): main.pop(k, None)
+    if page_type == "WebPage":
+        main["primaryImageOfPage"] = main.pop("image")
     if page_type == "CollectionPage":
-        for k in ("headline", "author", "speakable", "wordCount"): main.pop(k, None)
+        for k in ("headline", "speakable"): main.pop(k, None)
         main["mainEntity"] = {"@type": "ItemList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "url": url(c), "name": BY[c]["nav"]} for i, c in enumerate(p.get("children", []))]}
     graph = [main, bc, ORG, WEBSITE]
@@ -222,7 +259,15 @@ def jsonld(p, toc, body):
             sa["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
             graph.append(sa)
             main["about"] = main.get("about", []) + [{"@id": u + "#app"}]
-    if p.get("offers"):
+    if p.get("cluster") in COMMERCIAL or p.get("offers"):
+        graph.append({"@type": "Service", "@id": u + "#service", "name": "Mojo4K IPTV" if lang == "en-CA" else "IPTV Mojo4K",
+                      "serviceType": "IPTV streaming subscription", "provider": {"@id": SITE + "/#organization"},
+                      "areaServed": {"@type": "Country", "name": "Canada"}, "availableLanguage": ["en", "fr"],
+                      "availableChannel": {"@type": "ServiceChannel", "serviceUrl": SITE + "/#contact", "name": "24/7 WhatsApp and email support"},
+                      "description": "Live TV, sports, catch-up and on-demand movies and series streamed in up to 4K over any internet connection, with a free 24-hour trial and no contract.",
+                      "url": u})
+        main["about"] = main.get("about", []) + [{"@id": u + "#service"}]
+    if p.get("offers") or "{{plans}}" in p["body"]:
         graph.append({"@type": "Product", "@id": u + "#product", "name": "Mojo4K IPTV subscription", "brand": {"@id": SITE + "/#organization"},
                       "description": "4K IPTV subscription with live channels, sports, catch-up and VOD. Plans for 1 to 5 devices; prices shown are for 1 device.",
                       "image": f"{SITE}/images/og/{p.get('img', 'hockey-canada')}.jpg",
@@ -267,7 +312,8 @@ def faq_html(p):
 '''
 
 def cta_html(p):
-    s = STR[p.get("lang", "en")]
+    lang = p.get("lang", "en")
+    s = STR[lang]
     img = p.get("cta_img", "nhl-composite")
     return f'''    <section class="section cta" id="contact">
       <div class="wrap">
@@ -277,6 +323,7 @@ def cta_html(p):
             <p class="eyebrow eyebrow--light">{s["cta_eyebrow"]}</p>
             <h2 class="headline headline--light">{s["cta_title"]}</h2>
             <p>{s["cta_text"]}</p>
+            <p class="cta__trust">{"Soutien 24/7 · Activation en 5 à 15 min · Sans contrat" if lang == "fr" else "24/7 support · Activation in 5 to 15 min · No contract"}</p>
           </div>
           <div class="cta-simple">
             <div class="hero__actions">
@@ -288,6 +335,16 @@ def cta_html(p):
       </div>
     </section>
 '''
+
+TRUST = {
+  "en": ["Free 24-hour trial, no card needed", "No contract, cancel anytime", "Login by email in 5 to 15 minutes",
+         "24/7 support by WhatsApp and email, in English and French", "One-time USD payment, PayPal accepted"],
+  "fr": ["Essai gratuit de 24 h, sans carte", "Sans contrat, annulable en tout temps", "Identifiants par courriel en 5 à 15 minutes",
+         "Soutien 24/7 par WhatsApp et courriel, en français et en anglais", "Paiement unique en USD, PayPal accepté"],
+}
+def trust_html(lang):
+    label = "Pourquoi Mojo4K" if lang == "fr" else "Why viewers trust Mojo4K"
+    return f'<ul class="trust" aria-label="{label}">' + "".join(f"<li>{esc(t)}</li>" for t in TRUST[lang]) + "</ul>"
 
 def page_html(p):
     lang = p.get("lang", "en")
@@ -324,7 +381,7 @@ def page_html(p):
 {hreflang}  <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Mojo4K" />
   <meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}" />
-  <meta property="og:title" content="{esc(p["title"])}" />
+{('  <meta property="og:locale:alternate" content="' + ("en_CA" if lang == "fr" else "fr_CA") + '" />' + chr(10)) if alt else ""}  <meta property="og:title" content="{esc(p["title"])}" />
   <meta property="og:description" content="{esc(p["desc"])}" />
   <meta property="og:url" content="{canon}" />
   <meta property="og:image" content="{SITE}/images/og/{img}.jpg" />
@@ -335,11 +392,12 @@ def page_html(p):
   <meta name="twitter:title" content="{esc(p["title"])}" />
   <meta name="twitter:description" content="{esc(p["desc"])}" />
   <meta name="twitter:image" content="{SITE}/images/og/{img}.jpg" />
+  <meta name="twitter:image:alt" content="{esc(p["h1"])}" />
   <meta name="theme-color" content="#1D1D1D" />
   <link rel="icon" href="/images/logo-icon.png" type="image/png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" as="image" href="/images/{img}-sm.jpg" />
+  <link rel="preload" as="image" href="/images/{img}-sm.jpg" imagesrcset="/images/{img}-sm.jpg 900w, /images/{img}.jpg {_size(img + ".jpg")[0]}w" imagesizes="100vw" fetchpriority="high" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
 {jsonld(p, toc, body)}
@@ -363,6 +421,7 @@ def page_html(p):
         {lang_switch}
       </div>
       <div class="answer"><span class="answer__tag">{s["quick"]}</span><p>{links(p["answer"], p["slug"])}</p></div>
+      {trust_html(lang)}
     </section>
 
     <section class="section">
@@ -386,8 +445,8 @@ def main():
     for p in PAGES:
         for k in ("slug", "nav", "title", "desc", "h1", "eyebrow", "lede", "answer", "body", "faqs", "related", "card"):
             if k not in p: raise SystemExit(f"{p.get('slug')}: missing {k}")
-        if not (30 <= len(p["title"]) <= 65): print(f"warn title length {len(p['title'])}: {p['slug']}")
-        if not (110 <= len(p["desc"]) <= 165): print(f"warn desc length {len(p['desc'])}: {p['slug']}")
+        if not (30 <= len(p["title"]) <= 60): print(f"warn title length {len(p['title'])}: {p['slug']}")
+        if not (120 <= len(p["desc"]) <= 160): print(f"warn desc length {len(p['desc'])}: {p['slug']}")
         if len(p["faqs"]) < 4: print(f"warn few faqs: {p['slug']}")
         out = os.path.join(ROOT, p["slug"], "index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -422,6 +481,7 @@ def main():
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found | Mojo4K</title>
+  <meta name="description" content="This Mojo4K page has moved or no longer exists. Browse our IPTV Canada guides, device setup help, plans and the free 24-hour trial instead." />
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" href="/images/logo-icon.png" type="image/png" />
   <link rel="stylesheet" href="/styles.css" />
@@ -435,7 +495,7 @@ def main():
       <p class="page-hero__lede">The link may be old or mistyped. Try one of our main guides below, or head back to the <a href="/" style="text-decoration:underline">homepage</a>.</p>
       <div class="page-hero__actions"><a class="button-link button-link--light" href="/">Go to homepage</a><a class="button-link button-link--ghost" href="/iptv-free-trial/">Start free trial</a></div>
     </div></section>
-    <section class="section"><div class="wrap"><div class="related">{links404}</div></div></section>
+    <section class="section"><div class="wrap"><div class="section__head"><p class="eyebrow">Popular guides</p><h2 class="headline">Where would you like to go?</h2></div><div class="related">{links404}</div></div></section>
   </main>
 {footer_html()}
   <script src="/script.js" defer></script>

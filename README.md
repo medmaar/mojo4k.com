@@ -7,7 +7,7 @@ Static marketing site for Mojo4K, a premium 4K IPTV service for Canada. Plain HT
 - `styles.css` — design tokens and styles (inner-page components at the bottom)
 - `script.js` — nav, reveals, pricing toggle, form
 - `sitemap.xml`, `robots.txt`, `_redirects` (Cloudflare Pages / Netlify format), `404.html`
-- `tools/seo/` — page generator and content (not deployed)
+- `tools/seo/` — page generator and content (not deployed); `content_audit.py` holds the Dec 2026 audit pass (rewritten ledes, depth sections, outbound sources)
 - `.github/workflows/pages.yml` — deploys to GitHub Pages on every push to `main`
 
 ## Editing guide pages
