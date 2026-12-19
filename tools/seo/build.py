@@ -7,7 +7,7 @@ Body shortcuts:  [[slug|anchor]] -> internal link (build fails on unknown slugs)
                  [[/#pricing|anchor]] -> raw internal path
                  {{plans}} -> compact pricing cards,  {{cta}} -> inline trial call-out
 """
-import html, json, os, re, sys
+import html, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 from content_core import PAGES as P1
 from content_devices import PAGES as P2
@@ -508,27 +508,25 @@ def main():
 
 # ---------- Free trial request page (/free-trial/) ----------
 TRIAL_ENDPOINT = "https://formsubmit.co/ajax/leveur.banmo@outlook.com"
-COUNTRY_CODES = [
-  ("Canada", "+1"), ("United States", "+1"), ("France", "+33"), ("Belgium", "+32"), ("Switzerland", "+41"),
-  ("United Kingdom", "+44"), ("Ireland", "+353"), ("Germany", "+49"), ("Netherlands", "+31"), ("Spain", "+34"),
-  ("Portugal", "+351"), ("Italy", "+39"), ("Morocco", "+212"), ("Algeria", "+213"), ("Tunisia", "+216"),
-  ("Egypt", "+20"), ("Lebanon", "+961"), ("Saudi Arabia", "+966"), ("United Arab Emirates", "+971"), ("Qatar", "+974"),
-  ("Kuwait", "+965"), ("Turkey", "+90"), ("Senegal", "+221"), ("Ivory Coast", "+225"), ("Cameroon", "+237"),
-  ("Haiti", "+509"), ("Mexico", "+52"), ("Brazil", "+55"), ("Colombia", "+57"), ("India", "+91"),
-  ("Pakistan", "+92"), ("Philippines", "+63"), ("Vietnam", "+84"), ("China", "+86"), ("Australia", "+61"),
-  ("Sweden", "+46"), ("Norway", "+47"), ("Denmark", "+45"), ("Poland", "+48"), ("Greece", "+30"),
-]
+from country_codes import TOP as COUNTRY_TOP, ALL as COUNTRY_ALL
+
+def country_options():
+    codes = dict(COUNTRY_ALL)
+    opt = lambda n, sel=False: f'<option value="{codes[n]}" data-country="{esc(n)}"{" selected" if sel else ""}>{esc(n)} ({codes[n]})</option>'
+    top = "".join(opt(n, i == 0) for i, n in enumerate(COUNTRY_TOP))
+    rest = "".join(opt(n) for n, _ in sorted(COUNTRY_ALL, key=lambda x: unicodedata.normalize("NFKD", x[0]).encode("ascii", "ignore").decode().casefold()))
+    return f'<optgroup label="Popular">{top}</optgroup><optgroup label="All countries (A-Z)">{rest}</optgroup>'
 
 def build_trial_page():
     nf = dict(slug="free-trial", nav="Free trial", lang="en")
-    opts = "".join(f'<option value="{c}"{" selected" if i == 0 else ""}>{esc(n)} ({c})</option>' for i, (n, c) in enumerate(COUNTRY_CODES))
+    opts = country_options()
     page = f'''<!doctype html>
 <html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Get Your Free 24h Trial | Mojo4K</title>
-  <meta name="description" content="Request your free 24-hour Mojo4K IPTV trial. Leave your name, email and WhatsApp number and we will send your login details in minutes." />
+  <meta name="description" content="Request your free 24-hour Mojo4K IPTV trial. Leave your name, email and WhatsApp number and we will send your login details instantly." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="{SITE}/free-trial/" />
   <meta name="theme-color" content="#1D1D1D" />
@@ -540,17 +538,15 @@ def build_trial_page():
 <body>
 {nav_html(nf)}
   <main id="main">
-    <section class="section cta trial">
-      <div class="wrap">
-        <div class="cta__panel">
-          <img class="cta__bg" src="/images/nhl-composite-sm.jpg" alt="" decoding="async" width="{_size("nhl-composite-sm.jpg")[0]}" height="{_size("nhl-composite-sm.jpg")[1]}" />
-          <div class="cta__copy">
-            <p class="eyebrow eyebrow--light">Free 24h trial</p>
-            <h1 class="headline headline--light">Get your free trial</h1>
-            <p>Fill in the form and we will send your trial details by WhatsApp or email, usually within 5 to 15 minutes.</p>
-            <p class="cta__trust">No card needed · No contract · 24/7 support</p>
-          </div>
-          <form class="form" id="trialForm" action="{TRIAL_ENDPOINT}" method="POST" novalidate>
+    <section class="section trial">
+      <div class="wrap trial__wrap">
+        <header class="trial__head">
+          <h1 class="headline">Free 24h trial</h1>
+          <p class="trial__price"><strong>$0</strong> <span>No card needed</span></p>
+          <p class="trial__intro">Fill in your information below and you will receive your free trial logins instantly.</p>
+        </header>
+        <div class="trial__card">
+          <form class="form form--light" id="trialForm" action="{TRIAL_ENDPOINT}" method="POST" novalidate>
             <label class="form__full">
               <span>First name</span>
               <input type="text" name="first_name" autocomplete="given-name" required />

@@ -439,7 +439,9 @@ body.menu-open .nav__inner { color: var(--text-strong); background: transparent;
 .cta__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0.55; }
 .cta__panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 20, 20, 0.9) 0%, rgba(20, 20, 20, 0.7) 50%, rgba(20, 20, 20, 0.9) 100%); }
 .cta__copy p:last-child { margin-top: 20px; max-width: 40ch; }
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.form label { min-width: 0; }
+.form select { width: 100%; min-width: 0; text-overflow: ellipsis; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }
 .form input, .form select {
   height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16);
@@ -477,7 +479,15 @@ body.menu-open .nav__inner { color: var(--text-strong); background: transparent;
 .trial__price strong { font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; color: var(--accent); }
 .trial__price span { font-size: 0.9rem; color: var(--muted); }
 .trial__intro { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
-.trial__card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); box-shadow: var(--shadow); }
+.trial { background: var(--band); }
+.trial__card { position: relative; background: #1d1d1d; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: var(--radius); padding: clamp(20px, 4vw, 36px); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45); }
+.trial__card .form--light label { color: rgba(255, 255, 255, 0.85); }
+.trial__card .form--light input, .trial__card .form--light select, .trial__card .form--light textarea { border-color: transparent; }
+.trial__card .form--light input.is-invalid { border-color: #ff5a4f; }
+.trial__card .form--light .form__status { color: #ff8a82; }
+.trial__card .form--light .form__status.is-ok { color: #5fd38d; }
+.form select optgroup { color: var(--soft); font-weight: 600; }
+@media (hover: hover) { .trial__card .form__submit:hover { background: #fff; color: var(--black); } }
 @media (max-width: 860px) { .cta__panel { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .form { grid-template-columns: 1fr; } }
 

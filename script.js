@@ -195,6 +195,8 @@
     tStatus.textContent = 'Sending...';
     const first = el.first_name.value.trim();
     const whatsapp = el.country_code.value + ' ' + el.phone.value.trim();
+    const ccOpt = el.country_code.selectedOptions[0];
+    const country = (ccOpt && ccOpt.dataset.country) || '-';
     try {
       const res = await fetch(trial.action, {
         method: 'POST',
@@ -202,6 +204,7 @@
         body: JSON.stringify({
           'First name': first,
           Email: el.email.value.trim(),
+          Country: country,
           WhatsApp: whatsapp,
           Notes: el.notes.value.trim() || '-',
           _subject: 'New free trial request: ' + first,
