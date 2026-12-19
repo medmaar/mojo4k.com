@@ -48,15 +48,68 @@
    "author": {
     "@id": "https://mojo4k.com/#organization"
    },
-   "image": "https://mojo4k.com/images/og/scarface.jpg",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://mojo4k.com/images/og/scarface.jpg",
+    "width": 1200,
+    "height": 630
+   },
    "datePublished": "2026-12-19",
    "dateModified": "2026-12-19",
    "breadcrumb": {
     "@id": "https://mojo4k.com/iptv-apple-tv/#breadcrumb"
-   }
+   },
+   "mainEntityOfPage": "https://mojo4k.com/iptv-apple-tv/",
+   "wordCount": 328,
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     "h1",
+     ".answer p"
+    ]
+   },
+   "keywords": "iptv apple tv, iptv apple, iptv iphone, iptv ipad, iptv sur iphone, iptv sur apple tv, iptv on apple tv 4k, iptv apple tv 4k, tivimate apple tv, iptv smarters apple tv, tivimate companion iphone, atlas pro ontv iphone",
+   "hasPart": [
+    {
+     "@type": "WebPageElement",
+     "name": "Best IPTV apps for Apple devices",
+     "url": "https://mojo4k.com/iptv-apple-tv/#best-iptv-apps-for-apple-devices"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Setup on Apple TV",
+     "url": "https://mojo4k.com/iptv-apple-tv/#setup-on-apple-tv"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Setup on iPhone and iPad",
+     "url": "https://mojo4k.com/iptv-apple-tv/#setup-on-iphone-and-ipad"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Apple TV 4K and 4K IPTV",
+     "url": "https://mojo4k.com/iptv-apple-tv/#apple-tv-4k-and-4k-iptv"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Why isn't TiviMate on Apple TV?",
+     "url": "https://mojo4k.com/iptv-apple-tv/#why-isn-t-tivimate-on-apple-tv"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Casting and AirPlay",
+     "url": "https://mojo4k.com/iptv-apple-tv/#casting-and-airplay"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Apple app deep dives",
+     "url": "https://mojo4k.com/iptv-apple-tv/#apple-app-deep-dives"
+    }
+   ]
   },
   {
    "@type": "BreadcrumbList",
+   "@id": "https://mojo4k.com/iptv-apple-tv/#breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -76,12 +129,51 @@
      "name": "Apple TV & iPhone",
      "item": "https://mojo4k.com/iptv-apple-tv/"
     }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://mojo4k.com/#organization",
+   "name": "Mojo4K",
+   "url": "https://mojo4k.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://mojo4k.com/images/logo-dark.png",
+    "width": 486,
+    "height": 160
+   },
+   "description": "Premium 4K IPTV streaming service for Canada.",
+   "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "availableLanguage": [
+     "English",
+     "French"
+    ],
+    "hoursAvailable": "Mo-Su 00:00-23:59"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mojo4k.com/#website",
+   "url": "https://mojo4k.com/",
+   "name": "Mojo4K",
+   "inLanguage": [
+    "en-CA",
+    "fr-CA"
    ],
-   "@id": "https://mojo4k.com/iptv-apple-tv/#breadcrumb"
+   "publisher": {
+    "@id": "https://mojo4k.com/#organization"
+   }
   },
   {
    "@type": "FAQPage",
    "@id": "https://mojo4k.com/iptv-apple-tv/#faq",
+   "inLanguage": "en-CA",
    "mainEntity": [
     {
      "@type": "Question",
@@ -114,6 +206,42 @@
       "@type": "Answer",
       "text": "Yes. Any iOS player works on mobile data. Choose HD channels to reduce data use."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the TiviMate Companion app on iPhone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's used to buy and manage TiviMate Premium for Android TV devices. It doesn't play IPTV on the iPhone itself."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://mojo4k.com/iptv-apple-tv/#howto",
+   "name": "IPTV on Apple TV, iPhone and iPad",
+   "inLanguage": "en-CA",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "text": "Open the App Store on Apple TV and install your chosen player."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "text": "Open it and choose Add playlist or Add Xtream Codes."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "text": "Enter your Mojo4K server URL, username and password (or the M3U link). Typing on the Apple TV is easier with the Remote feature in your iPhone's Control Centre."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "text": "Wait for channels and EPG to load, then pin favourites."
     }
    ]
   }
@@ -162,7 +290,7 @@
 
     <section class="section">
       <div class="wrap article">
-        <nav class="toc" aria-label="Table of contents"><p>On this page</p><ol><li><a href="#best-iptv-apps-for-apple-devices">Best IPTV apps for Apple devices</a></li><li><a href="#setup-on-apple-tv">Setup on Apple TV</a></li><li><a href="#setup-on-iphone-and-ipad">Setup on iPhone and iPad</a></li><li><a href="#apple-tv-4k-and-4k-iptv">Apple TV 4K and 4K IPTV</a></li><li><a href="#why-isn-t-tivimate-on-apple-tv">Why isn&#x27;t TiviMate on Apple TV?</a></li><li><a href="#casting-and-airplay">Casting and AirPlay</a></li></ol></nav>
+        <nav class="toc" aria-label="Table of contents"><p>On this page</p><ol><li><a href="#best-iptv-apps-for-apple-devices">Best IPTV apps for Apple devices</a></li><li><a href="#setup-on-apple-tv">Setup on Apple TV</a></li><li><a href="#setup-on-iphone-and-ipad">Setup on iPhone and iPad</a></li><li><a href="#apple-tv-4k-and-4k-iptv">Apple TV 4K and 4K IPTV</a></li><li><a href="#why-isn-t-tivimate-on-apple-tv">Why isn&#x27;t TiviMate on Apple TV?</a></li><li><a href="#casting-and-airplay">Casting and AirPlay</a></li><li><a href="#apple-app-deep-dives">Apple app deep dives</a></li></ol></nav>
         <article class="prose">
 
 <h2 id="best-iptv-apps-for-apple-devices">Best IPTV apps for Apple devices</h2>
@@ -196,6 +324,9 @@
 <h2 id="casting-and-airplay">Casting and AirPlay</h2>
 <p>Most iOS players support AirPlay, so you can send a channel from your iPhone to an AirPlay-compatible TV, including many Samsung, LG and Roku models. That's also the easiest workaround for <a href="/iptv-roku/">IPTV on Roku</a>.</p>
 
+<h2 id="apple-app-deep-dives">Apple app deep dives</h2>
+<p>Choosing between the top Apple players? Read <a href="/iplaytv-iptvx/">iPlayTV vs IPTVX</a> and <a href="/smarters-player-lite/">Smarters Player Lite</a>. TiviMate doesn't exist on Apple TV; the “TiviMate Companion” app on iPhone only manages a TiviMate Premium account for Android devices, it doesn't play channels.</p>
+
         </article>
       </div>
     </section>
@@ -207,7 +338,7 @@
           <h2 class="headline">Questions, answered</h2>
           <p class="meta">More answers in the <a class="link" href="/iptv-faq/">IPTV FAQ</a>.</p>
         </div>
-        <div class="faq__list"><details class="faq__item"><summary>What is the best IPTV app for Apple TV?</summary><p>iPlayTV, IPTVX and IMPlayer are the most polished tvOS players. All support Xtream Codes and M3U playlists.</p></details><details class="faq__item"><summary>Can I use TiviMate on Apple TV or iPhone?</summary><p>No. TiviMate is Android-only. The iPhone companion app manages TiviMate Premium but doesn't play channels.</p></details><details class="faq__item"><summary>Does Apple TV support 4K IPTV?</summary><p>Yes. Apple TV 4K plays 4K HEVC IPTV streams with HDR.</p></details><details class="faq__item"><summary>Can I watch IPTV on my iPhone on mobile data?</summary><p>Yes. Any iOS player works on mobile data. Choose HD channels to reduce data use.</p></details></div>
+        <div class="faq__list"><details class="faq__item"><summary>What is the best IPTV app for Apple TV?</summary><p>iPlayTV, IPTVX and IMPlayer are the most polished tvOS players. All support Xtream Codes and M3U playlists.</p></details><details class="faq__item"><summary>Can I use TiviMate on Apple TV or iPhone?</summary><p>No. TiviMate is Android-only. The iPhone companion app manages TiviMate Premium but doesn't play channels.</p></details><details class="faq__item"><summary>Does Apple TV support 4K IPTV?</summary><p>Yes. Apple TV 4K plays 4K HEVC IPTV streams with HDR.</p></details><details class="faq__item"><summary>Can I watch IPTV on my iPhone on mobile data?</summary><p>Yes. Any iOS player works on mobile data. Choose HD channels to reduce data use.</p></details><details class="faq__item"><summary>What is the TiviMate Companion app on iPhone?</summary><p>It's used to buy and manage TiviMate Premium for Android TV devices. It doesn't play IPTV on the iPhone itself.</p></details></div>
       </div>
     </section>
     <section class="section band">
@@ -216,7 +347,7 @@
           <p class="eyebrow">Keep reading</p>
           <h2 class="headline">Related guides</h2>
         </div>
-        <div class="related"><a class="card related__card" href="/implayer/"><small>App</small><span class="title-lg">IMPlayer</span><p>Set up IMPlayer on Android TV, Firestick, iPhone and Apple TV.</p></a><a class="card related__card" href="/iptv-smarters-pro/"><small>App</small><span class="title-lg">IPTV Smarters Pro</span><p>Install and log in to IPTV Smarters Pro on Firestick, phone, TV or computer.</p></a><a class="card related__card" href="/iptv-roku/"><small>Device</small><span class="title-lg">IPTV on Roku</span><p>Why Roku is tricky for IPTV and the workarounds that actually work.</p></a><a class="card related__card" href="/4k-iptv/"><small>Quality</small><span class="title-lg">4K IPTV</span><p>What you need for real 4K IPTV and how to check a stream is genuine Ultra HD.</p></a><a class="card related__card" href="/iptv-devices/"><small>Devices hub</small><span class="title-lg">IPTV devices</span><p>Setup guides and app recommendations for every IPTV device.</p></a><a class="card related__card" href="/iptv-pc-mac/"><small>Device</small><span class="title-lg">PC &amp; Mac</span><p>Desktop players for Windows and macOS, plus the quickest VLC test.</p></a><a class="card related__card" href="/xtream-codes-iptv/"><small>Guide</small><span class="title-lg">Xtream Codes</span><p>What the server, username and password mean and how to fix login errors.</p></a><a class="card related__card" href="/iptv-free-trial/"><small>Free trial</small><span class="title-lg">Free IPTV trial</span><p>How to get a free 24-hour IPTV trial and test it properly before you buy.</p></a></div>
+        <div class="related"><a class="card related__card" href="/implayer/"><small>App</small><span class="title-lg">IMPlayer</span><p>Set up IMPlayer on Android TV, Firestick, iPhone and Apple TV.</p></a><a class="card related__card" href="/iptv-smarters-pro/"><small>App</small><span class="title-lg">IPTV Smarters Pro</span><p>Install and log in to IPTV Smarters Pro on Firestick, phone, TV or computer.</p></a><a class="card related__card" href="/iptv-roku/"><small>Device</small><span class="title-lg">IPTV on Roku</span><p>Why Roku is tricky for IPTV and the workarounds that actually work.</p></a><a class="card related__card" href="/4k-iptv/"><small>Quality</small><span class="title-lg">4K IPTV</span><p>What you need for real 4K IPTV and how to check a stream is genuine Ultra HD.</p></a><a class="card related__card" href="/iptv-devices/"><small>Devices hub</small><span class="title-lg">IPTV devices</span><p>Setup guides and app recommendations for every IPTV device.</p></a><a class="card related__card" href="/iptv-pc-mac/"><small>Device</small><span class="title-lg">PC &amp; Mac</span><p>Desktop players for Windows and macOS, plus the quickest VLC test.</p></a><a class="card related__card" href="/xtream-codes-iptv/"><small>Guide</small><span class="title-lg">Xtream Codes</span><p>What the server, username and password mean and how to fix login errors.</p></a><a class="card related__card" href="/iptv-free-trial/"><small>Free trial</small><span class="title-lg">Free IPTV trial</span><p>How to get a free 24-hour IPTV trial and test it properly before you buy.</p></a><a class="card related__card" href="/iplaytv-iptvx/"><small>App</small><span class="title-lg">iPlayTV &amp; IPTVX</span><p>Choose between iPlayTV and IPTVX on Apple TV, iPhone and Mac.</p></a><a class="card related__card" href="/smarters-player-lite/"><small>App</small><span class="title-lg">Smarters Player Lite</span><p>Set up Smarters Player Lite and understand how it differs from Smarters Pro.</p></a></div>
       </div>
     </section>
     <section class="section cta" id="contact">
@@ -247,7 +378,7 @@
         </a>
         <p>Premium IPTV streaming in 4K for Canada. Every channel, every screen.</p>
       </div>
-      <div class="footer__cols footer__cols--wide"><div><h4>Service</h4><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/iptv-sports/">IPTV for sports</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h4>Devices</h4><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-z11/">Formuler Z11</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h4>Apps</h4><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/implayer/">IMPlayer</a><a href="/xciptv/">XCIPTV</a><a href="/stbemu-pro/">STBEmu Pro</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/flix-iptv/">Flix IPTV</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h4>Guides</h4><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a></div></div>
+      <div class="footer__cols footer__cols--wide"><div><h4>Service</h4><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-providers/">IPTV providers</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-cost/">IPTV cost</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/premium-iptv/">Premium IPTV</a><a href="/iptv-sports/">IPTV for sports</a><a href="/iptv-vod/">Movies &amp; series (VOD)</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-near-me/">IPTV near me</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h4>Devices</h4><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-box/">Formuler boxes</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-box-brands/">BuzzTV, Dreamlink &amp; TVIP</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-hisense-tv/">Hisense TV (VIDAA)</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-chromecast/">Chromecast &amp; Google TV</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h4>Apps</h4><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/smarters-player-lite/">Smarters Player Lite</a><a href="/implayer/">IMPlayer</a><a href="/iplaytv-iptvx/">iPlayTV &amp; IPTVX</a><a href="/smart-tv-iptv-players/">Smart TV IPTV players</a><a href="/android-iptv-players/">Android IPTV players</a><a href="/mytvonline/">MyTVOnline</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h4>Guides</h4><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-checker/">IPTV checker</a><a href="/iptv-server/">IPTV server</a><a href="/iptv-reviews/">IPTV reviews</a><a href="/iptv-alternatives/">IPTV alternatives</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a></div><div><h4>Français</h4><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a><a href="/fr/meilleur-iptv/">Meilleur IPTV (FR)</a><a href="/fr/abonnement-iptv/">Abonnement IPTV (FR)</a><a href="/fr/lecteur-iptv/">Lecteur IPTV (FR)</a><a href="/fr/liste-m3u-iptv/">Liste M3U IPTV (FR)</a><a href="/fr/iptv-ne-fonctionne-plus/">IPTV ne fonctionne plus (FR)</a><a href="/fr/iptv-legal/">IPTV légal? (FR)</a></div></div>
       <p class="footer__word" aria-hidden="true">Mojo4K</p>
       <div class="footer__base">
         <span>© <span id="year">2026</span> Mojo4K. All rights reserved.</span>

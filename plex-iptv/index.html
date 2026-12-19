@@ -48,15 +48,58 @@
    "author": {
     "@id": "https://mojo4k.com/#organization"
    },
-   "image": "https://mojo4k.com/images/og/family-feud.jpg",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://mojo4k.com/images/og/family-feud.jpg",
+    "width": 1200,
+    "height": 630
+   },
    "datePublished": "2026-12-19",
    "dateModified": "2026-12-19",
    "breadcrumb": {
     "@id": "https://mojo4k.com/plex-iptv/#breadcrumb"
-   }
+   },
+   "mainEntityOfPage": "https://mojo4k.com/plex-iptv/",
+   "wordCount": 295,
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     "h1",
+     ".answer p"
+    ]
+   },
+   "keywords": "plex iptv, plex iptv m3u, plex m3u, m3u plex, jellyfin iptv, emby iptv",
+   "hasPart": [
+    {
+     "@type": "WebPageElement",
+     "name": "Which media server is easiest for IPTV?",
+     "url": "https://mojo4k.com/plex-iptv/#which-media-server-is-easiest-for-iptv"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Jellyfin IPTV setup",
+     "url": "https://mojo4k.com/plex-iptv/#jellyfin-iptv-setup"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Emby IPTV setup",
+     "url": "https://mojo4k.com/plex-iptv/#emby-iptv-setup"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Plex IPTV setup with Threadfin or xTeVe",
+     "url": "https://mojo4k.com/plex-iptv/#plex-iptv-setup-with-threadfin-or-xteve"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Tips",
+     "url": "https://mojo4k.com/plex-iptv/#tips"
+    }
+   ]
   },
   {
    "@type": "BreadcrumbList",
+   "@id": "https://mojo4k.com/plex-iptv/#breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -76,12 +119,51 @@
      "name": "Plex, Jellyfin & Emby",
      "item": "https://mojo4k.com/plex-iptv/"
     }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://mojo4k.com/#organization",
+   "name": "Mojo4K",
+   "url": "https://mojo4k.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://mojo4k.com/images/logo-dark.png",
+    "width": 486,
+    "height": 160
+   },
+   "description": "Premium 4K IPTV streaming service for Canada.",
+   "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "availableLanguage": [
+     "English",
+     "French"
+    ],
+    "hoursAvailable": "Mo-Su 00:00-23:59"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mojo4k.com/#website",
+   "url": "https://mojo4k.com/",
+   "name": "Mojo4K",
+   "inLanguage": [
+    "en-CA",
+    "fr-CA"
    ],
-   "@id": "https://mojo4k.com/plex-iptv/#breadcrumb"
+   "publisher": {
+    "@id": "https://mojo4k.com/#organization"
+   }
   },
   {
    "@type": "FAQPage",
    "@id": "https://mojo4k.com/plex-iptv/#faq",
+   "inLanguage": "en-CA",
    "mainEntity": [
     {
      "@type": "Question",
@@ -114,6 +196,47 @@
       "@type": "Answer",
       "text": "As many as your IPTV plan allows at the same time. A 2-device plan supports two simultaneous live channels."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I watch Plex IPTV on Roku?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Once your M3U is added to a Plex server through a tuner tool, the Roku Plex app can play the live channels."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://mojo4k.com/plex-iptv/#howto",
+   "name": "IPTV in Plex, Jellyfin and Emby",
+   "inLanguage": "en-CA",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "text": "Open the Jellyfin dashboard and go to Live TV."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "text": "Under Tuner devices, click + and choose M3U Tuner."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "text": "Paste your Mojo4K M3U URL and save."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "text": "Under TV guide data providers, add XMLTV and paste the EPG URL."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "text": "Map channels if prompted, then refresh the guide data."
     }
    ]
   }
@@ -214,7 +337,7 @@
           <h2 class="headline">Questions, answered</h2>
           <p class="meta">More answers in the <a class="link" href="/iptv-faq/">IPTV FAQ</a>.</p>
         </div>
-        <div class="faq__list"><details class="faq__item"><summary>Can Plex play IPTV M3U playlists?</summary><p>Not directly. Plex Live TV & DVR expects a tuner, so you use a proxy like Threadfin or xTeVe to present your M3U as a virtual HDHomeRun tuner. Live TV & DVR requires Plex Pass.</p></details><details class="faq__item"><summary>Does Jellyfin support IPTV?</summary><p>Yes. Jellyfin has a built-in M3U tuner and XMLTV guide support under Live TV in the dashboard.</p></details><details class="faq__item"><summary>Does Emby support IPTV?</summary><p>Yes. Emby can add an M3U tuner and XMLTV guide. Some Live TV features require Emby Premiere.</p></details><details class="faq__item"><summary>How many streams can I watch through my media server?</summary><p>As many as your IPTV plan allows at the same time. A 2-device plan supports two simultaneous live channels.</p></details></div>
+        <div class="faq__list"><details class="faq__item"><summary>Can Plex play IPTV M3U playlists?</summary><p>Not directly. Plex Live TV & DVR expects a tuner, so you use a proxy like Threadfin or xTeVe to present your M3U as a virtual HDHomeRun tuner. Live TV & DVR requires Plex Pass.</p></details><details class="faq__item"><summary>Does Jellyfin support IPTV?</summary><p>Yes. Jellyfin has a built-in M3U tuner and XMLTV guide support under Live TV in the dashboard.</p></details><details class="faq__item"><summary>Does Emby support IPTV?</summary><p>Yes. Emby can add an M3U tuner and XMLTV guide. Some Live TV features require Emby Premiere.</p></details><details class="faq__item"><summary>How many streams can I watch through my media server?</summary><p>As many as your IPTV plan allows at the same time. A 2-device plan supports two simultaneous live channels.</p></details><details class="faq__item"><summary>Can I watch Plex IPTV on Roku?</summary><p>Yes. Once your M3U is added to a Plex server through a tuner tool, the Roku Plex app can play the live channels.</p></details></div>
       </div>
     </section>
     <section class="section band">
@@ -223,7 +346,7 @@
           <p class="eyebrow">Keep reading</p>
           <h2 class="headline">Related guides</h2>
         </div>
-        <div class="related"><a class="card related__card" href="/kodi-iptv/"><small>App</small><span class="title-lg">Kodi IPTV</span><p>Official PVR IPTV Simple Client setup with M3U and XMLTV guide.</p></a><a class="card related__card" href="/vlc-iptv/"><small>App</small><span class="title-lg">VLC IPTV</span><p>Open your M3U link in VLC on any computer or phone.</p></a><a class="card related__card" href="/iptv-m3u-playlist/"><small>Guide</small><span class="title-lg">M3U playlists</span><p>What an M3U link contains and how to load it in any IPTV app.</p></a><a class="card related__card" href="/xtream-codes-iptv/"><small>Guide</small><span class="title-lg">Xtream Codes</span><p>What the server, username and password mean and how to fix login errors.</p></a><a class="card related__card" href="/iptv-apps/"><small>Apps hub</small><span class="title-lg">IPTV apps</span><p>Every major IPTV player compared, with the best choice for each device.</p></a><a class="card related__card" href="/iptv-pc-mac/"><small>Device</small><span class="title-lg">PC &amp; Mac</span><p>Desktop players for Windows and macOS, plus the quickest VLC test.</p></a><a class="card related__card" href="/iptv-subscription/"><small>Pricing</small><span class="title-lg">Plans &amp; prices</span><p>Every Mojo4K plan and price for 1 to 5 devices, and what&#x27;s included.</p></a><a class="card related__card" href="/iptv-free-trial/"><small>Free trial</small><span class="title-lg">Free IPTV trial</span><p>How to get a free 24-hour IPTV trial and test it properly before you buy.</p></a></div>
+        <div class="related"><a class="card related__card" href="/kodi-iptv/"><small>App</small><span class="title-lg">Kodi IPTV</span><p>Official PVR IPTV Simple Client setup with M3U and XMLTV guide.</p></a><a class="card related__card" href="/vlc-iptv/"><small>App</small><span class="title-lg">VLC IPTV</span><p>Open your M3U link in VLC on any computer or phone.</p></a><a class="card related__card" href="/iptv-m3u-playlist/"><small>Guide</small><span class="title-lg">M3U playlists</span><p>What an M3U link contains and how to load it in any IPTV app.</p></a><a class="card related__card" href="/xtream-codes-iptv/"><small>Guide</small><span class="title-lg">Xtream Codes</span><p>What the server, username and password mean and how to fix login errors.</p></a><a class="card related__card" href="/iptv-apps/"><small>Apps hub</small><span class="title-lg">IPTV apps</span><p>Every major IPTV player compared, with the best choice for each device.</p></a><a class="card related__card" href="/iptv-pc-mac/"><small>Device</small><span class="title-lg">PC &amp; Mac</span><p>Desktop players for Windows and macOS, plus the quickest VLC test.</p></a><a class="card related__card" href="/iptv-subscription/"><small>Pricing</small><span class="title-lg">Plans &amp; prices</span><p>Every Mojo4K plan and price for 1 to 5 devices, and what&#x27;s included.</p></a><a class="card related__card" href="/iptv-free-trial/"><small>Free trial</small><span class="title-lg">Free IPTV trial</span><p>How to get a free 24-hour IPTV trial and test it properly before you buy.</p></a><a class="card related__card" href="/iptv-roku/"><small>Device</small><span class="title-lg">IPTV on Roku</span><p>Why Roku is tricky for IPTV and the workarounds that actually work.</p></a><a class="card related__card" href="/iptv-web-player/"><small>App</small><span class="title-lg">IPTV web player</span><p>Watch IPTV in Chrome, Edge or Safari, and when to use an app instead.</p></a></div>
       </div>
     </section>
     <section class="section cta" id="contact">
@@ -254,7 +377,7 @@
         </a>
         <p>Premium IPTV streaming in 4K for Canada. Every channel, every screen.</p>
       </div>
-      <div class="footer__cols footer__cols--wide"><div><h4>Service</h4><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/iptv-sports/">IPTV for sports</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h4>Devices</h4><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-z11/">Formuler Z11</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h4>Apps</h4><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/implayer/">IMPlayer</a><a href="/xciptv/">XCIPTV</a><a href="/stbemu-pro/">STBEmu Pro</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/flix-iptv/">Flix IPTV</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h4>Guides</h4><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a></div></div>
+      <div class="footer__cols footer__cols--wide"><div><h4>Service</h4><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-providers/">IPTV providers</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-cost/">IPTV cost</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/premium-iptv/">Premium IPTV</a><a href="/iptv-sports/">IPTV for sports</a><a href="/iptv-vod/">Movies &amp; series (VOD)</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-near-me/">IPTV near me</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h4>Devices</h4><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-box/">Formuler boxes</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-box-brands/">BuzzTV, Dreamlink &amp; TVIP</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-hisense-tv/">Hisense TV (VIDAA)</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-chromecast/">Chromecast &amp; Google TV</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h4>Apps</h4><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/smarters-player-lite/">Smarters Player Lite</a><a href="/implayer/">IMPlayer</a><a href="/iplaytv-iptvx/">iPlayTV &amp; IPTVX</a><a href="/smart-tv-iptv-players/">Smart TV IPTV players</a><a href="/android-iptv-players/">Android IPTV players</a><a href="/mytvonline/">MyTVOnline</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h4>Guides</h4><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-checker/">IPTV checker</a><a href="/iptv-server/">IPTV server</a><a href="/iptv-reviews/">IPTV reviews</a><a href="/iptv-alternatives/">IPTV alternatives</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a></div><div><h4>Français</h4><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a><a href="/fr/meilleur-iptv/">Meilleur IPTV (FR)</a><a href="/fr/abonnement-iptv/">Abonnement IPTV (FR)</a><a href="/fr/lecteur-iptv/">Lecteur IPTV (FR)</a><a href="/fr/liste-m3u-iptv/">Liste M3U IPTV (FR)</a><a href="/fr/iptv-ne-fonctionne-plus/">IPTV ne fonctionne plus (FR)</a><a href="/fr/iptv-legal/">IPTV légal? (FR)</a></div></div>
       <p class="footer__word" aria-hidden="true">Mojo4K</p>
       <div class="footer__base">
         <span>© <span id="year">2026</span> Mojo4K. All rights reserved.</span>

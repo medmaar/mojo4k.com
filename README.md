@@ -12,7 +12,7 @@ Static marketing site for Mojo4K, a premium 4K IPTV service for Canada. Plain HT
 
 ## Editing guide pages
 
-Content lives in `tools/seo/content_*.py` (one dict per page: title, meta, H1, body, FAQs, related links).
+Content lives in `tools/seo/content_*.py` (one dict per page: title, meta, H1, body, FAQs, related links). `content_new_*.py` and `content_fr.py` hold the Dec 2026 gap-fill pages; `content_boost.py` adds extra sections, FAQs, keyword targets and hreflang pairs to existing pages.
 Then regenerate pages and the sitemap:
 
 ```

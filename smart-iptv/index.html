@@ -48,15 +48,68 @@
    "author": {
     "@id": "https://mojo4k.com/#organization"
    },
-   "image": "https://mojo4k.com/images/og/family-feud.jpg",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://mojo4k.com/images/og/family-feud.jpg",
+    "width": 1200,
+    "height": 630
+   },
    "datePublished": "2026-12-19",
    "dateModified": "2026-12-19",
    "breadcrumb": {
     "@id": "https://mojo4k.com/smart-iptv/#breadcrumb"
-   }
+   },
+   "mainEntityOfPage": "https://mojo4k.com/smart-iptv/",
+   "wordCount": 354,
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     "h1",
+     ".answer p"
+    ]
+   },
+   "keywords": "smart iptv, siptv, sip tv, my sip tv, my siptv, siptv list, siptv my list, smart iptv my list, smart iptv list, smart iptv m3u, smart iptv com, smart iptv premium, smart iptv pc, smart iptv mac, smart iptv sony, smart iptv android tv",
+   "hasPart": [
+    {
+     "@type": "WebPageElement",
+     "name": "What is Smart IPTV?",
+     "url": "https://mojo4k.com/smart-iptv/#what-is-smart-iptv"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Supported devices",
+     "url": "https://mojo4k.com/smart-iptv/#supported-devices"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Upload your Mojo4K playlist",
+     "url": "https://mojo4k.com/smart-iptv/#upload-your-mojo4k-playlist"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Activation",
+     "url": "https://mojo4k.com/smart-iptv/#activation"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "SmartOne IPTV",
+     "url": "https://mojo4k.com/smart-iptv/#smartone-iptv"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Smart IPTV limitations",
+     "url": "https://mojo4k.com/smart-iptv/#smart-iptv-limitations"
+    },
+    {
+     "@type": "WebPageElement",
+     "name": "Smart IPTV “My List” explained",
+     "url": "https://mojo4k.com/smart-iptv/#smart-iptv-my-list-explained"
+    }
+   ]
   },
   {
    "@type": "BreadcrumbList",
+   "@id": "https://mojo4k.com/smart-iptv/#breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -76,12 +129,51 @@
      "name": "Smart IPTV (SIPTV)",
      "item": "https://mojo4k.com/smart-iptv/"
     }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://mojo4k.com/#organization",
+   "name": "Mojo4K",
+   "url": "https://mojo4k.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://mojo4k.com/images/logo-dark.png",
+    "width": 486,
+    "height": 160
+   },
+   "description": "Premium 4K IPTV streaming service for Canada.",
+   "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "availableLanguage": [
+     "English",
+     "French"
+    ],
+    "hoursAvailable": "Mo-Su 00:00-23:59"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mojo4k.com/#website",
+   "url": "https://mojo4k.com/",
+   "name": "Mojo4K",
+   "inLanguage": [
+    "en-CA",
+    "fr-CA"
    ],
-   "@id": "https://mojo4k.com/smart-iptv/#breadcrumb"
+   "publisher": {
+    "@id": "https://mojo4k.com/#organization"
+   }
   },
   {
    "@type": "FAQPage",
    "@id": "https://mojo4k.com/smart-iptv/#faq",
+   "inLanguage": "en-CA",
    "mainEntity": [
     {
      "@type": "Question",
@@ -114,6 +206,47 @@
       "@type": "Answer",
       "text": "SmartOne IPTV is a similar smart TV player where you add your playlist on its website using the TV's MAC address."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I update my playlist in Smart IPTV?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Go to the official Smart IPTV website, open the My List page, enter your TV's MAC address and upload the new M3U link, then restart the app."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://mojo4k.com/smart-iptv/#howto",
+   "name": "Smart IPTV (SIPTV): setup and playlist upload",
+   "inLanguage": "en-CA",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "text": "Install Smart IPTV from your TV's app store and open it. Note the MAC address displayed."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "text": "On your phone or computer, go to the official Smart IPTV website and open the My List (playlist upload) page."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "text": "Enter the TV's MAC address."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "text": "Paste your Mojo4K M3U URL in the link field and choose to keep the playlist online (so channel updates apply automatically)."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "text": "Submit, then restart Smart IPTV on the TV."
     }
    ]
   }
@@ -162,7 +295,7 @@
 
     <section class="section">
       <div class="wrap article">
-        <nav class="toc" aria-label="Table of contents"><p>On this page</p><ol><li><a href="#what-is-smart-iptv">What is Smart IPTV?</a></li><li><a href="#supported-devices">Supported devices</a></li><li><a href="#upload-your-mojo4k-playlist">Upload your Mojo4K playlist</a></li><li><a href="#activation">Activation</a></li><li><a href="#smartone-iptv">SmartOne IPTV</a></li><li><a href="#smart-iptv-limitations">Smart IPTV limitations</a></li></ol></nav>
+        <nav class="toc" aria-label="Table of contents"><p>On this page</p><ol><li><a href="#what-is-smart-iptv">What is Smart IPTV?</a></li><li><a href="#supported-devices">Supported devices</a></li><li><a href="#upload-your-mojo4k-playlist">Upload your Mojo4K playlist</a></li><li><a href="#activation">Activation</a></li><li><a href="#smartone-iptv">SmartOne IPTV</a></li><li><a href="#smart-iptv-limitations">Smart IPTV limitations</a></li><li><a href="#smart-iptv-my-list-explained">Smart IPTV “My List” explained</a></li></ol></nav>
         <article class="prose">
 
 <h2 id="what-is-smart-iptv">What is Smart IPTV?</h2>
@@ -195,6 +328,9 @@
 </ul>
 <p>Want a richer smart TV player? Try IBO Player Pro (free for a year with the Mojo4K yearly plan) or <a href="/flix-iptv/">Flix IPTV</a>.</p>
 
+<h2 id="smart-iptv-my-list-explained">Smart IPTV “My List” explained</h2>
+<p>Smart IPTV stores your playlist on its server, linked to your TV's MAC address. The “My List” page on the official siptv.app site is where you upload or update your M3U link and EPG for that MAC. If you change provider, upload the new link the same way and restart the app. Prefer an Xtream Codes login or nicer VOD? Compare <a href="/smart-tv-iptv-players/">IBO Player Pro, SET IPTV and others</a>.</p>
+
         </article>
       </div>
     </section>
@@ -206,7 +342,7 @@
           <h2 class="headline">Questions, answered</h2>
           <p class="meta">More answers in the <a class="link" href="/iptv-faq/">IPTV FAQ</a>.</p>
         </div>
-        <div class="faq__list"><details class="faq__item"><summary>How do I add a playlist to Smart IPTV?</summary><p>Note the MAC address in the app, then upload your M3U URL on the official Smart IPTV My List page using that MAC, and restart the app.</p></details><details class="faq__item"><summary>Is Smart IPTV free?</summary><p>It has a trial period. After that a one-time activation fee per TV is paid to the app's developer.</p></details><details class="faq__item"><summary>Does Smart IPTV support Xtream Codes?</summary><p>No. Smart IPTV uses M3U playlists. For Xtream logins on a smart TV, use IBO Player Pro or Flix IPTV.</p></details><details class="faq__item"><summary>What is SmartOne IPTV?</summary><p>SmartOne IPTV is a similar smart TV player where you add your playlist on its website using the TV's MAC address.</p></details></div>
+        <div class="faq__list"><details class="faq__item"><summary>How do I add a playlist to Smart IPTV?</summary><p>Note the MAC address in the app, then upload your M3U URL on the official Smart IPTV My List page using that MAC, and restart the app.</p></details><details class="faq__item"><summary>Is Smart IPTV free?</summary><p>It has a trial period. After that a one-time activation fee per TV is paid to the app's developer.</p></details><details class="faq__item"><summary>Does Smart IPTV support Xtream Codes?</summary><p>No. Smart IPTV uses M3U playlists. For Xtream logins on a smart TV, use IBO Player Pro or Flix IPTV.</p></details><details class="faq__item"><summary>What is SmartOne IPTV?</summary><p>SmartOne IPTV is a similar smart TV player where you add your playlist on its website using the TV's MAC address.</p></details><details class="faq__item"><summary>How do I update my playlist in Smart IPTV?</summary><p>Go to the official Smart IPTV website, open the My List page, enter your TV's MAC address and upload the new M3U link, then restart the app.</p></details></div>
       </div>
     </section>
     <section class="section band">
@@ -215,7 +351,7 @@
           <p class="eyebrow">Keep reading</p>
           <h2 class="headline">Related guides</h2>
         </div>
-        <div class="related"><a class="card related__card" href="/flix-iptv/"><small>App</small><span class="title-lg">Flix IPTV</span><p>Add your playlist to Flix IPTV on Samsung, LG and Android.</p></a><a class="card related__card" href="/iptv-samsung-tv/"><small>Device</small><span class="title-lg">Samsung TV</span><p>Best Tizen apps and step-by-step setup on Samsung smart TVs.</p></a><a class="card related__card" href="/iptv-lg-tv/"><small>Device</small><span class="title-lg">LG TV</span><p>Best webOS apps and playlist setup on LG smart TVs.</p></a><a class="card related__card" href="/iptv-m3u-playlist/"><small>Guide</small><span class="title-lg">M3U playlists</span><p>What an M3U link contains and how to load it in any IPTV app.</p></a><a class="card related__card" href="/iptv-apps/"><small>Apps hub</small><span class="title-lg">IPTV apps</span><p>Every major IPTV player compared, with the best choice for each device.</p></a><a class="card related__card" href="/iptv-smarters-pro/"><small>App</small><span class="title-lg">IPTV Smarters Pro</span><p>Install and log in to IPTV Smarters Pro on Firestick, phone, TV or computer.</p></a><a class="card related__card" href="/tivimate/"><small>App</small><span class="title-lg">TiviMate</span><p>Install TiviMate on Firestick or Android TV and get the most from Premium.</p></a><a class="card related__card" href="/iptv-free-trial/"><small>Free trial</small><span class="title-lg">Free IPTV trial</span><p>How to get a free 24-hour IPTV trial and test it properly before you buy.</p></a></div>
+        <div class="related"><a class="card related__card" href="/flix-iptv/"><small>App</small><span class="title-lg">Flix IPTV</span><p>Add your playlist to Flix IPTV on Samsung, LG and Android.</p></a><a class="card related__card" href="/iptv-samsung-tv/"><small>Device</small><span class="title-lg">Samsung TV</span><p>Best Tizen apps and step-by-step setup on Samsung smart TVs.</p></a><a class="card related__card" href="/iptv-lg-tv/"><small>Device</small><span class="title-lg">LG TV</span><p>Best webOS apps and playlist setup on LG smart TVs.</p></a><a class="card related__card" href="/iptv-m3u-playlist/"><small>Guide</small><span class="title-lg">M3U playlists</span><p>What an M3U link contains and how to load it in any IPTV app.</p></a><a class="card related__card" href="/iptv-apps/"><small>Apps hub</small><span class="title-lg">IPTV apps</span><p>Every major IPTV player compared, with the best choice for each device.</p></a><a class="card related__card" href="/iptv-smarters-pro/"><small>App</small><span class="title-lg">IPTV Smarters Pro</span><p>Install and log in to IPTV Smarters Pro on Firestick, phone, TV or computer.</p></a><a class="card related__card" href="/tivimate/"><small>App</small><span class="title-lg">TiviMate</span><p>Install TiviMate on Firestick or Android TV and get the most from Premium.</p></a><a class="card related__card" href="/iptv-free-trial/"><small>Free trial</small><span class="title-lg">Free IPTV trial</span><p>How to get a free 24-hour IPTV trial and test it properly before you buy.</p></a><a class="card related__card" href="/smart-tv-iptv-players/"><small>App</small><span class="title-lg">Smart TV IPTV players</span><p>IBO Player Pro, SET IPTV, SmartOne, Duplecast and other smart TV players compared.</p></a></div>
       </div>
     </section>
     <section class="section cta" id="contact">
@@ -246,7 +382,7 @@
         </a>
         <p>Premium IPTV streaming in 4K for Canada. Every channel, every screen.</p>
       </div>
-      <div class="footer__cols footer__cols--wide"><div><h4>Service</h4><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/iptv-sports/">IPTV for sports</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h4>Devices</h4><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-z11/">Formuler Z11</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h4>Apps</h4><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/implayer/">IMPlayer</a><a href="/xciptv/">XCIPTV</a><a href="/stbemu-pro/">STBEmu Pro</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/flix-iptv/">Flix IPTV</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h4>Guides</h4><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a></div></div>
+      <div class="footer__cols footer__cols--wide"><div><h4>Service</h4><a href="/iptv-canada/">IPTV Canada</a><a href="/best-iptv-canada/">Best IPTV Canada</a><a href="/iptv-providers/">IPTV providers</a><a href="/iptv-subscription/">Plans &amp; prices</a><a href="/iptv-cost/">IPTV cost</a><a href="/iptv-free-trial/">Free IPTV trial</a><a href="/premium-iptv/">Premium IPTV</a><a href="/iptv-sports/">IPTV for sports</a><a href="/iptv-vod/">Movies &amp; series (VOD)</a><a href="/4k-iptv/">4K IPTV</a><a href="/iptv-near-me/">IPTV near me</a><a href="/iptv-quebec/">IPTV Québec</a><a href="/iptv-edmonton/">IPTV Edmonton</a></div><div><h4>Devices</h4><a href="/iptv-devices/">IPTV devices</a><a href="/iptv-firestick/">IPTV on Firestick</a><a href="/iptv-box/">IPTV box</a><a href="/formuler-box/">Formuler boxes</a><a href="/mag-box-iptv/">MAG box</a><a href="/iptv-box-brands/">BuzzTV, Dreamlink &amp; TVIP</a><a href="/iptv-samsung-tv/">Samsung TV</a><a href="/iptv-lg-tv/">LG TV</a><a href="/iptv-hisense-tv/">Hisense TV (VIDAA)</a><a href="/iptv-apple-tv/">Apple TV &amp; iPhone</a><a href="/iptv-chromecast/">Chromecast &amp; Google TV</a><a href="/iptv-roku/">IPTV on Roku</a><a href="/iptv-pc-mac/">PC &amp; Mac</a><a href="/iptv-android-tv/">Android TV &amp; Google TV</a></div><div><h4>Apps</h4><a href="/iptv-apps/">IPTV apps</a><a href="/tivimate/">TiviMate</a><a href="/iptv-smarters-pro/">IPTV Smarters Pro</a><a href="/smarters-player-lite/">Smarters Player Lite</a><a href="/implayer/">IMPlayer</a><a href="/iplaytv-iptvx/">iPlayTV &amp; IPTVX</a><a href="/smart-tv-iptv-players/">Smart TV IPTV players</a><a href="/android-iptv-players/">Android IPTV players</a><a href="/mytvonline/">MyTVOnline</a><a href="/smart-iptv/">Smart IPTV (SIPTV)</a><a href="/vlc-iptv/">VLC IPTV</a><a href="/kodi-iptv/">Kodi IPTV</a><a href="/plex-iptv/">Plex, Jellyfin &amp; Emby</a></div><div><h4>Guides</h4><a href="/what-is-iptv/">What is IPTV?</a><a href="/is-iptv-legal-canada/">Is IPTV legal?</a><a href="/iptv-m3u-playlist/">M3U playlists</a><a href="/xtream-codes-iptv/">Xtream Codes</a><a href="/iptv-buffering-fix/">Fix IPTV buffering</a><a href="/iptv-checker/">IPTV checker</a><a href="/iptv-server/">IPTV server</a><a href="/iptv-reviews/">IPTV reviews</a><a href="/iptv-alternatives/">IPTV alternatives</a><a href="/iptv-reddit/">IPTV Reddit advice</a><a href="/iptv-faq/">IPTV FAQ</a></div><div><h4>Français</h4><a href="/fr/iptv-quebec/">IPTV Québec (FR)</a><a href="/fr/meilleur-iptv/">Meilleur IPTV (FR)</a><a href="/fr/abonnement-iptv/">Abonnement IPTV (FR)</a><a href="/fr/lecteur-iptv/">Lecteur IPTV (FR)</a><a href="/fr/liste-m3u-iptv/">Liste M3U IPTV (FR)</a><a href="/fr/iptv-ne-fonctionne-plus/">IPTV ne fonctionne plus (FR)</a><a href="/fr/iptv-legal/">IPTV légal? (FR)</a></div></div>
       <p class="footer__word" aria-hidden="true">Mojo4K</p>
       <div class="footer__base">
         <span>© <span id="year">2026</span> Mojo4K. All rights reserved.</span>

@@ -13,14 +13,28 @@ from content_core import PAGES as P1
 from content_devices import PAGES as P2
 from content_apps import PAGES as P3
 from content_info import PAGES as P4
+from content_new import PAGES as P5
+from content_fr import PAGES as P6
+from content_boost import BOOST
 
 SITE = "https://mojo4k.com"
 UPDATED = "2026-12-19"
 UPDATED_HUMAN = "December 19, 2026"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PAGES = P1 + P2 + P3 + P4
+PAGES = P1 + P2 + P3 + P4 + P5 + P6
 BY = {p["slug"]: p for p in PAGES}
 assert len(BY) == len(PAGES), "duplicate slug"
+# merge enrichment for existing pages (extra sections, FAQs, keywords, hreflang pairs, schema hints)
+for _slug, _b in BOOST.items():
+    if _slug not in BY: raise SystemExit(f"boost for unknown page: {_slug}")
+    _p = BY[_slug]
+    for _k in ("title", "desc", "h1", "lede", "answer", "alt", "app", "offers", "about"):
+        if _k in _b: _p[_k] = _b[_k]
+    if "body_add" in _b: _p["body"] = _p["body"].rstrip() + "\n" + _b["body_add"]
+    if "faqs_add" in _b: _p["faqs"] = list(_p["faqs"]) + _b["faqs_add"]
+    if "related_add" in _b: _p["related"] = list(_p["related"]) + [r for r in _b["related_add"] if r not in _p["related"]]
+    if "children_add" in _b: _p["children"] = list(_p.get("children", [])) + _b["children_add"]
+    if "kw" in _b: _p["kw"] = list(_p.get("kw", [])) + _b["kw"]
 
 from PIL import Image as _Im
 def _size(name):
@@ -90,10 +104,11 @@ def render_body(p):
 
 NAV = [("Devices", "/iptv-devices/"), ("Apps", "/iptv-apps/"), ("Canada", "/iptv-canada/"), ("Pricing", "/iptv-subscription/"), ("FAQ", "/iptv-faq/")]
 FOOT = [
-  ("Service", ["iptv-canada", "best-iptv-canada", "iptv-subscription", "iptv-free-trial", "iptv-sports", "4k-iptv", "iptv-quebec", "iptv-edmonton"]),
-  ("Devices", ["iptv-devices", "iptv-firestick", "iptv-box", "formuler-z11", "mag-box-iptv", "iptv-samsung-tv", "iptv-lg-tv", "iptv-apple-tv", "iptv-roku", "iptv-pc-mac", "iptv-android-tv"]),
-  ("Apps", ["iptv-apps", "tivimate", "iptv-smarters-pro", "implayer", "xciptv", "stbemu-pro", "smart-iptv", "flix-iptv", "vlc-iptv", "kodi-iptv", "plex-iptv"]),
-  ("Guides", ["what-is-iptv", "is-iptv-legal-canada", "iptv-m3u-playlist", "xtream-codes-iptv", "iptv-buffering-fix", "iptv-reddit", "iptv-faq", "fr/iptv-quebec"]),
+  ("Service", ["iptv-canada", "best-iptv-canada", "iptv-providers", "iptv-subscription", "iptv-cost", "iptv-free-trial", "premium-iptv", "iptv-sports", "iptv-vod", "4k-iptv", "iptv-near-me", "iptv-quebec", "iptv-edmonton"]),
+  ("Devices", ["iptv-devices", "iptv-firestick", "iptv-box", "formuler-box", "mag-box-iptv", "iptv-box-brands", "iptv-samsung-tv", "iptv-lg-tv", "iptv-hisense-tv", "iptv-apple-tv", "iptv-chromecast", "iptv-roku", "iptv-pc-mac", "iptv-android-tv"]),
+  ("Apps", ["iptv-apps", "tivimate", "iptv-smarters-pro", "smarters-player-lite", "implayer", "iplaytv-iptvx", "smart-tv-iptv-players", "android-iptv-players", "mytvonline", "smart-iptv", "vlc-iptv", "kodi-iptv", "plex-iptv"]),
+  ("Guides", ["what-is-iptv", "is-iptv-legal-canada", "iptv-m3u-playlist", "xtream-codes-iptv", "iptv-buffering-fix", "iptv-checker", "iptv-server", "iptv-reviews", "iptv-alternatives", "iptv-reddit", "iptv-faq"]),
+  ("Fran\u00e7ais", ["fr/iptv-quebec", "fr/meilleur-iptv", "fr/abonnement-iptv", "fr/lecteur-iptv", "fr/liste-m3u-iptv", "fr/iptv-ne-fonctionne-plus", "fr/iptv-legal"]),
 ]
 
 def nav_html(p):
@@ -152,27 +167,70 @@ def crumbs(p):
     chain.append((p["nav"], f"/{p['slug']}/"))
     return chain
 
-def jsonld(p, toc):
+ORG = {"@type": "Organization", "@id": SITE + "/#organization", "name": "Mojo4K", "url": SITE + "/",
+       "logo": {"@type": "ImageObject", "url": SITE + "/images/logo-dark.png", "width": 486, "height": 160},
+       "description": "Premium 4K IPTV streaming service for Canada.", "areaServed": {"@type": "Country", "name": "Canada"},
+       "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "availableLanguage": ["English", "French"],
+                        "hoursAvailable": "Mo-Su 00:00-23:59"}}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Mojo4K",
+           "inLanguage": ["en-CA", "fr-CA"], "publisher": {"@id": SITE + "/#organization"}}
+PRICES = [("1 Month", 9, "P1M"), ("3 Months", 29, "P3M"), ("6 Months", 39, "P6M"), ("1 Year", 49, "P1Y")]
+
+def howto_steps(body):
+    m = re.search(r'<ol class="howto">(.*?)</ol>', body, flags=re.S)
+    if not m: return []
+    return [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", li)).strip() for li in re.findall(r"<li>(.*?)</li>", m.group(1), flags=re.S)]
+
+def jsonld(p, toc, body):
     chain = crumbs(p)
-    bc = {"@type": "BreadcrumbList", "itemListElement": [
+    u = url(p["slug"])
+    lang = "fr-CA" if p.get("lang") == "fr" else "en-CA"
+    bc = {"@type": "BreadcrumbList", "@id": u + "#breadcrumb", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + h} for i, (n, h) in enumerate(chain)]}
     page_type = p.get("schema", "Article")
-    main = {"@type": page_type, "@id": url(p["slug"]) + "#page", "url": url(p["slug"]), "name": p["title"],
-            "headline": p["h1"], "description": p["desc"], "inLanguage": "fr-CA" if p.get("lang") == "fr" else "en-CA",
+    text = re.sub(r"<[^>]+>", " ", body)
+    main = {"@type": page_type, "@id": u + "#page", "url": u, "name": p["title"],
+            "headline": p["h1"], "description": p["desc"], "inLanguage": lang,
             "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#organization"},
             "author": {"@id": SITE + "/#organization"},
-            "image": f"{SITE}/images/og/{p.get('img', 'hockey-canada')}.jpg",
-            "datePublished": UPDATED, "dateModified": UPDATED, "breadcrumb": {"@id": url(p["slug"]) + "#breadcrumb"}}
+            "image": {"@type": "ImageObject", "url": f"{SITE}/images/og/{p.get('img', 'hockey-canada')}.jpg", "width": 1200, "height": 630},
+            "datePublished": p.get("published", UPDATED), "dateModified": UPDATED, "breadcrumb": {"@id": u + "#breadcrumb"},
+            "mainEntityOfPage": u, "wordCount": len(text.split()),
+            "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".answer p"]}}
+    if p.get("kw"): main["keywords"] = ", ".join(dict.fromkeys(p["kw"]))
+    if p.get("about"): main["about"] = [{"@type": "Thing", "name": a} for a in p["about"]]
+    if toc: main["hasPart"] = [{"@type": "WebPageElement", "name": t, "url": f"{u}#{i}"} for i, t in toc[:12]]
     if page_type == "CollectionPage":
-        main.pop("headline"); main.pop("author")
+        for k in ("headline", "author", "speakable", "wordCount"): main.pop(k, None)
         main["mainEntity"] = {"@type": "ItemList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "url": url(c), "name": BY[c]["nav"]} for i, c in enumerate(p.get("children", []))]}
-    bc["@id"] = url(p["slug"]) + "#breadcrumb"
-    faq = {"@type": "FAQPage", "@id": url(p["slug"]) + "#faq", "mainEntity": [
+    graph = [main, bc, ORG, WEBSITE]
+    faq = {"@type": "FAQPage", "@id": u + "#faq", "inLanguage": lang, "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", links(a, p["slug"]))}}
         for q, a in p["faqs"]]}
-    graph = {"@context": "https://schema.org", "@graph": [main, bc, faq]}
-    return json.dumps(graph, ensure_ascii=False, indent=1)
+    graph.append(faq)
+    steps = howto_steps(body)
+    if len(steps) >= 3:
+        graph.append({"@type": "HowTo", "@id": u + "#howto", "name": p["h1"], "inLanguage": lang,
+                      "step": [{"@type": "HowToStep", "position": i + 1, "text": t} for i, t in enumerate(steps)]})
+    app = p.get("app")
+    if app:
+        sa = {"@type": "SoftwareApplication", "@id": u + "#app", "name": app["name"], "applicationCategory": "MultimediaApplication",
+              "operatingSystem": app["os"]}
+        # only emit app markup when we can state a true free offer (Google requires offers/rating on SoftwareApplication)
+        if app.get("free"):
+            sa["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+            graph.append(sa)
+            main["about"] = main.get("about", []) + [{"@id": u + "#app"}]
+    if p.get("offers"):
+        graph.append({"@type": "Product", "@id": u + "#product", "name": "Mojo4K IPTV subscription", "brand": {"@id": SITE + "/#organization"},
+                      "description": "4K IPTV subscription with live channels, sports, catch-up and VOD. Plans for 1 to 5 devices; prices shown are for 1 device.",
+                      "image": f"{SITE}/images/og/{p.get('img', 'hockey-canada')}.jpg",
+                      "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "9", "highPrice": "49", "offerCount": 4,
+                                 "availability": "https://schema.org/InStock", "url": SITE + "/#pricing",
+                                 "offers": [{"@type": "Offer", "name": n, "price": str(pr), "priceCurrency": "USD",
+                                             "availability": "https://schema.org/InStock", "url": SITE + "/#pricing"} for n, pr, _ in PRICES]}})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
 
 def related_html(p):
     s = STR[p.get("lang", "en")]
@@ -201,7 +259,7 @@ def faq_html(p):
         <div class="section__head">
           <p class="eyebrow">{s["faq_eyebrow"]}</p>
           <h2 class="headline">{s["faq_title"]}</h2>
-          <p class="meta">More answers in the <a class="link" href="/iptv-faq/">IPTV FAQ</a>.</p>
+          <p class="meta">{"Plus de réponses dans la" if p.get("lang") == "fr" else "More answers in the"} <a class="link" href="/iptv-faq/">IPTV FAQ</a>.</p>
         </div>
         <div class="faq__list">{items}</div>
       </div>
@@ -284,7 +342,7 @@ def page_html(p):
   <link rel="preload" as="image" href="/images/{img}-sm.jpg" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
-{jsonld(p, toc)}
+{jsonld(p, toc, body)}
   </script>
 </head>
 <body>
